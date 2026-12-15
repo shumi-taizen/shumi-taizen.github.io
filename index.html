@@ -348,6 +348,9 @@ dialog::backdrop{background:rgba(10,16,50,.55)}
 .act[aria-pressed=true]{background:var(--tomato);border-color:var(--tomato);color:#fff}
 .dact .pn{margin-left:auto;display:flex;gap:6px}
 .dact .pn .act{padding:6px 12px}
+.dact .xx{position:static;width:auto;height:auto;padding:6px 14px;font-size:18px;line-height:1.2;background:var(--card);color:var(--ink);border-radius:999px}
+.dact .xx{display:none}
+.dact.stuck .xx{display:inline-flex}
 @media(max-width:600px){.dact{padding:10px 16px;flex-wrap:nowrap;gap:6px}.act{padding:6px 12px;white-space:nowrap}.dact .pn .lbl{display:none}}
 .dbody{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:32px;padding:28px}
 @media(max-width:760px){.dbody{grid-template-columns:minmax(0,1fr);gap:28px;padding:20px}.glance{order:-1}}
@@ -637,7 +640,7 @@ function startHTML(h,row){const n=h.name,go=(k,u,t)=>'<a class="go" data-go="'+k
 const baseTitle=document.title;
 let cur='';
 function open(id){
-  const h=byId[id];if(!h)return;cur=id;
+  const h=byId[id];if(!h)return;cur=id;const wasOpen=dlg.open;
   const i=H.indexOf(h),prev=H[(i-1+H.length)%H.length],next=H[(i+1)%H.length];
   const mini=x=>'<button class="mini" data-open="'+x.id+'">'+img(x,'',56)+'<span><b>'+esc(x.name)+'</b><small>'+esc(cat[x.cat].name)+'・'+esc(x.sub)+'</small></span></button>';
   const relIds=a=>(a||[]).map(k=>byId[k]).filter(Boolean);
@@ -653,7 +656,7 @@ function open(id){
    '<button class="x" aria-label="閉じる">×</button></header>'+
   '<div class="dact"><button class="act" data-save="'+h.id+'" aria-pressed="'+isSaved(h.id)+'">♥ <span class="lbl">'+(isSaved(h.id)?'気になるに入れた':'気になる')+'</span></button>'+
    (navigator.share?'<button class="act" data-share>共有する</button>':'<button class="act" data-copy>リンクをコピー</button>')+
-   '<span class="pn"><button class="act" data-open="'+prev.id+'" aria-label="前の趣味：'+esc(prev.name)+'">‹ <span class="lbl">前へ</span></button><button class="act" data-open="'+next.id+'" aria-label="次の趣味：'+esc(next.name)+'"><span class="lbl">次へ</span> ›</button></span></div>'+
+   '<span class="pn"><button class="act" data-open="'+prev.id+'" aria-label="前の趣味：'+esc(prev.name)+'">‹ <span class="lbl">前へ</span></button><button class="act" data-open="'+next.id+'" aria-label="次の趣味：'+esc(next.name)+'"><span class="lbl">次へ</span> ›</button></span><button class="act xx x" aria-label="閉じる" title="閉じる">×</button></div>'+
   '<div class="dbody"><div class="dmain">'+
    startHTML(h,row)+
    '<section class="dsec"><h3>上達の道のり</h3><ol class="ladder">'+h.levels.split(/\s*→\s*/).map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></section>'+
@@ -672,9 +675,14 @@ function open(id){
   dlg.scrollTop=0;
   document.title=h.name+'｜趣味大全';
   gc('/h/'+id+'/',h.name);
-  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+  /* スマホの「戻る」で閉じられるよう、開くときに履歴を1つ積む */
+  if(!wasOpen){if(location.hash==='#'+id)history.replaceState(null,'',location.pathname+location.search);history.pushState({dlg:1},'','#'+id)}
+  else if(location.hash!=='#'+id)history.replaceState({dlg:1},'','#'+id);
 }
-function close(){dlg.close()}
+function close(){if(history.state&&history.state.dlg)history.back();else dlg.close()}
+window.addEventListener('popstate',()=>{if(dlg.open&&!(history.state&&history.state.dlg))dlg.close()});
+dlg.addEventListener('cancel',e=>{e.preventDefault();close()});
+dlg.addEventListener('scroll',()=>{const a=dlg.querySelector('.dact'),hd=dlg.querySelector('.dh');if(a&&hd)a.classList.toggle('stuck',dlg.scrollTop>hd.offsetHeight-8)},{passive:true});
 dlg.addEventListener('close',()=>{cur='';document.title=baseTitle;if(/^#H\d+$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)});
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))return close();
   const h=byId[cur];if(!h)return;

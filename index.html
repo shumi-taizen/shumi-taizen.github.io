@@ -337,7 +337,6 @@ dialog::backdrop{background:rgba(10,16,50,.55)}
 .dh.cover .x{background:rgba(20,26,51,.08);color:#141a33}
 .act.try{background:var(--tomato);border-color:var(--tomato);color:#fff}
 .act.try .s{display:none}
-@media(max-width:600px){.dact .act[data-save] .lbl{display:none}}
 @media(max-width:600px){.dh.cover{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;min-height:0}.dh.cover .ph{grid-column:1;grid-row:1;max-height:300px;object-fit:cover;aspect-ratio:auto;height:300px}.dh.cover .info{grid-row:2;padding:20px 20px 0}.dh.cover .lede{grid-row:3;padding:8px 20px 0;font-size:16px}.dh.cover .facts2{grid-row:4;padding:14px 20px 24px}.dh.cover .x{background:rgba(255,255,255,.85)}.act.try .l{display:none}.act.try .s{display:inline}}
 .dact{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 28px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:2}
 .act{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 16px;min-height:42px;font-weight:700;font-size:14px;display:inline-flex;gap:6px;align-items:center}
@@ -647,7 +646,7 @@ function open(id){
    '<p class="lede">'+esc(h.summary)+'</p>'+
    '<div class="facts2">'+[['始めるお金',CO[h.cost_start]],['人数',short(h.people)],['場所',h.inout],['1回',short(h.time).split('。')[0].replace(/^1回/,'')]].filter(x=>x[1]).map(x=>'<span><small>'+x[0]+'</small>'+esc(x[1])+'</span>').join('')+'</div>'+
    '<button class="x" aria-label="閉じる">×</button></header>'+
-  '<div class="dact"><button class="act try" data-try><span class="l">やってみる日を決める</span><span class="s">やってみる</span></button><button class="act" data-save="'+h.id+'" aria-pressed="'+isSaved(h.id)+'">♥ <span class="lbl">'+(isSaved(h.id)?'気になるに入れた':'気になる')+'</span></button>'+
+  '<div class="dact"><button class="act" data-save="'+h.id+'" aria-pressed="'+isSaved(h.id)+'">♥ <span class="lbl">'+(isSaved(h.id)?'気になるに入れた':'気になる')+'</span></button>'+
    (navigator.share?'<button class="act" data-share>共有する</button>':'<button class="act" data-copy>リンクをコピー</button>')+
    '<span class="pn"><button class="act" data-open="'+prev.id+'" aria-label="前の趣味：'+esc(prev.name)+'">‹ <span class="lbl">前へ</span></button><button class="act" data-open="'+next.id+'" aria-label="次の趣味：'+esc(next.name)+'"><span class="lbl">次へ</span> ›</button></span></div>'+
   '<div class="dbody"><div class="dmain">'+
@@ -674,7 +673,6 @@ function close(){dlg.close()}
 dlg.addEventListener('close',()=>{cur='';document.title=baseTitle;if(/^#H\d+$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)});
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))return close();
   const h=byId[cur];if(!h)return;
-  if(e.target.closest('[data-try]')){const d=$('planD');if(d){d.scrollIntoView({behavior:'smooth',block:'center'});d.focus({preventScroll:true})}gc('start/try/'+h.id,'やってみる：'+h.name,true)}
   if(e.target.closest('[data-copy]')){const u=linkOf(h.id);gc('copy/'+h.id,'リンクをコピー：'+h.name,true);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('リンクをコピーしました'),()=>prompt('このリンクをコピーしてください',u))}
   {const a=e.target.closest('[data-go]');if(a)gc('start/'+a.dataset.go+'/'+h.id,'はじめの一歩：'+h.name,true)}
   {const c=e.target.closest('[data-cal]');if(c){gc('start/cal-'+c.dataset.cal+'/'+h.id,'予定に入れる：'+h.name,true);if(c.dataset.cal==='g')c.href=calURL(h);else{e.preventDefault();calICS(h);toast('予定のファイルを保存しました。開くとカレンダーに入ります')}}}

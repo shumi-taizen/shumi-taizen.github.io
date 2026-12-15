@@ -106,7 +106,6 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <p class="catch">AI時代だからこそ<wbr>非効率を楽しもう</p>
 <p>趣味は、仕事や家庭とは別の居場所になります。気持ちを切り替えたり、心の支えにもなったりします。趣味大全は、そんな趣味を世界中から集めた図鑑です。条件や地図から探したり、ランダムに引いてみたりして、自分に合いそうな趣味を見つけてください。</p>
 <div class="count"><div><b id="nH">…</b><span>収録した趣味</span></div><div><b id="nC">…</b><span>大分類</span></div><div><b id="nP">0</b><span>発祥の国・地域</span></div></div>
-<button class="btn" id="rollTop">ランダムに1つ引く</button>
 </div>
 <article class="pick" id="pickCard" aria-live="polite"></article>
 </div></section>
@@ -179,7 +178,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 </div></section>
 
 <section class="sec" id="find"><div class="wrap">
-<div class="sh"><div><h2>条件で探す</h2><p class="lead">かけられるお金や、一人でやるか誰かとやるか、体をどれくらい動かしたいかなど、今の暮らしに合わせて絞り込めます。ことばでも探せます。条件はもう一度押すと外れます。</p></div></div>
+<div class="sh"><div><h2>条件で探す</h2><p class="lead">かけられるお金や、一人でやるか誰かとやるか、体をどれくらい動かしたいかなど、今の暮らしに合わせて絞り込めます。</p></div></div>
 <div class="finder">
 <div class="qbox"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="名前やことばで探す" aria-label="名前やことばで探す"></div>
 <div class="frow"><span class="fl" id="l-cat">分類</span><div class="seg" data-f="cat" id="catChips" role="group" aria-labelledby="l-cat"></div></div>
@@ -324,6 +323,22 @@ dialog::backdrop{background:rgba(10,16,50,.55)}
 .x{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:999px;width:44px;height:44px;font-size:22px;line-height:1}
 .flag{display:inline-block;background:#ffe9a8;color:#5a4300;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
 @media(max-width:600px){.dh{grid-template-columns:88px minmax(0,1fr);gap:16px;padding:20px 64px 20px 20px}.dh .ph{width:88px;height:88px;border-radius:14px}.dh .lede{font-size:16px;padding:12px 14px}.x{top:12px;right:12px}}
+/* 詳細の表紙：挿絵の背景（#e3eaff）と同じ色で、大きな挿絵を溶け込ませる。ダーク表示でも表紙は明るいまま */
+.dh.cover{background:#e3eaff;color:#141a33;grid-template-columns:minmax(0,1fr) min(400px,42%);grid-template-rows:1fr auto auto;padding:0;gap:0;align-items:stretch;min-height:400px}
+.dh.cover .ph{grid-column:2;grid-row:1/4;width:100%;height:auto;aspect-ratio:1;align-self:center;border-radius:0;background:none}
+.dh.cover .info{grid-column:1;grid-row:1;padding:44px 24px 0 44px;align-self:end}
+.dh.cover .c{color:#2347c8;font-weight:700;opacity:1}
+.dh.cover h2{font-size:clamp(40px,6vw,64px)}
+.dh.cover .o{color:#4a5275;opacity:1}
+.dh.cover .lede{grid-column:1;grid-row:2;background:none;border-radius:0;padding:12px 24px 0 44px;font-size:18px}
+.dh.cover .facts2{grid-column:1;grid-row:3;padding:20px 24px 40px 44px;display:flex;flex-wrap:wrap;gap:8px;align-content:start}
+.facts2 span{background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+.facts2 small{color:#4a5275;margin-right:6px;font-size:12px}
+.dh.cover .x{background:rgba(20,26,51,.08);color:#141a33}
+.act.try{background:var(--tomato);border-color:var(--tomato);color:#fff}
+.act.try .s{display:none}
+@media(max-width:600px){.dact .act[data-save] .lbl{display:none}}
+@media(max-width:600px){.dh.cover{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;min-height:0}.dh.cover .ph{grid-column:1;grid-row:1;max-height:300px;object-fit:cover;aspect-ratio:auto;height:300px}.dh.cover .info{grid-row:2;padding:20px 20px 0}.dh.cover .lede{grid-row:3;padding:8px 20px 0;font-size:16px}.dh.cover .facts2{grid-row:4;padding:14px 20px 24px}.dh.cover .x{background:rgba(255,255,255,.85)}.act.try .l{display:none}.act.try .s{display:inline}}
 .dact{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 28px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:2}
 .act{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 16px;min-height:42px;font-weight:700;font-size:14px;display:inline-flex;gap:6px;align-items:center}
 .act:hover{border-color:var(--blue)}
@@ -387,6 +402,10 @@ button.go{cursor:pointer;font-family:inherit}
 .rel-h{font-size:14px;color:var(--sub);font-weight:700;margin:0 0 8px}
 .rel-h:not(:first-child){margin-top:16px}
 .dfoot{padding:0 28px 28px;display:grid;gap:16px}
+.dfoot .rel{grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:14px}
+.dfoot .mini{display:block;padding:0;overflow:hidden;border-radius:18px;min-height:0}
+.dfoot .mini img{width:100%;height:auto;aspect-ratio:1;border-radius:0}
+.dfoot .mini span{display:block;padding:10px 12px}
 @media(max-width:760px){.dfoot{padding:0 20px 28px}}
 details.srcs{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
 details.srcs summary{cursor:pointer;font-weight:700;font-family:"Zen Maru Gothic";min-height:28px}
@@ -441,6 +460,7 @@ const meter=n=>'<span class="meter" aria-hidden="true">'+[1,2,3].map(i=>'<i clas
 const HEART='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6h2c.8-1.4 2.3-2.6 4.4-2.6 3.7 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>';
 const BODY=['','あまり使わない','ほどほど','しっかり'],MIND=['','気楽','ほどほど','じっくり考える'];
 const solo=h=>/一人|どちらでも/.test(h.people), group=h=>/二人|少人数|大勢|どちらでも/.test(h.people);
+const short=t=>(t||'').replace(/[（(].*?[）)]/g,'').trim();
 const img=(h,cls,w)=>'<img class="'+cls+'" onerror="this.style.visibility=\'hidden\'" src="img/'+h.id+'.webp" alt="" loading="lazy" width="'+w+'" height="'+w+'">';
 
 $('nH').textContent=H.length;$('upd').textContent=H.length+'件を収録（'+(D.updated||'')+'更新）。';$('nC').textContent=C.length;
@@ -478,10 +498,9 @@ function roll(){
   '<h2>'+esc(h.name)+'</h2><div class="orig">'+esc(h.orig)+'　発祥：'+esc(h.origin)+'</div></div></div>'+
   '<p class="sum">'+esc(h.summary)+'</p>'+
   '<div class="facts"><div><small>始めるお金</small><strong>'+esc(CO[h.cost_start])+'</strong></div><div><small>人数</small><strong>'+esc(h.people)+'</strong></div><div><small>場所</small><strong>'+esc(h.inout)+'</strong></div></div>'+
-  '<div class="row"><button class="more" data-open="'+h.id+'">くわしく見る</button><button class="again" id="rollAgain">もう1つ引く</button><button class="heart" data-save="'+h.id+'" aria-pressed="'+isSaved(h.id)+'" aria-label="気になるに入れる">'+(isSaved(h.id)?'♥':'♡')+'</button></div>';
+  '<div class="row"><button class="more" data-open="'+h.id+'">くわしく見る</button><button class="again" id="rollAgain">別の趣味を引く</button><button class="heart" data-save="'+h.id+'" aria-pressed="'+isSaved(h.id)+'" aria-label="気になるに入れる">'+(isSaved(h.id)?'♥':'♡')+'</button></div>';
   p.classList.remove('pin');void p.offsetWidth;p.classList.add('pin');
 }
-$('rollTop').addEventListener('click',roll);
 $('pickCard').addEventListener('click',e=>{if(e.target.id==='rollAgain')roll()});
 
 /* 新しく加わった趣味 */
@@ -622,12 +641,13 @@ function open(id){
   const row=(k,v)=>v?'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>':'';
   const g=(k,v)=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>';
   dlg.innerHTML=
-  '<header class="dh">'+img(h,'ph',150).replace('alt=""','alt="'+esc(h.name)+'のイラスト"').replace(' loading="lazy"','')+
-   '<div><div class="c"><span>'+esc(cat[h.cat].name)+'</span><span>'+esc(h.sub)+'</span>'+(h.sources.length<2?'<span class="flag">要確認</span>':'')+'</div>'+
+  '<header class="dh cover">'+img(h,'ph',400).replace('alt=""','alt="'+esc(h.name)+'のイラスト"').replace(' loading="lazy"','')+
+   '<div class="info"><div class="c"><span>'+esc(cat[h.cat].name)+'</span><span>'+esc(h.sub)+'</span>'+(h.sources.length<2?'<span class="flag">要確認</span>':'')+'</div>'+
    '<h2 id="dTitle">'+esc(h.name)+'</h2><div class="o">'+esc(h.orig)+(h.alias?'　別名：'+esc(h.alias):'')+'</div></div>'+
    '<p class="lede">'+esc(h.summary)+'</p>'+
+   '<div class="facts2">'+[['始めるお金',CO[h.cost_start]],['人数',short(h.people)],['場所',h.inout],['1回',short(h.time).split('。')[0].replace(/^1回/,'')]].filter(x=>x[1]).map(x=>'<span><small>'+x[0]+'</small>'+esc(x[1])+'</span>').join('')+'</div>'+
    '<button class="x" aria-label="閉じる">×</button></header>'+
-  '<div class="dact"><button class="act" data-save="'+h.id+'" aria-pressed="'+isSaved(h.id)+'">♥ <span class="lbl">'+(isSaved(h.id)?'気になるに入れた':'気になる')+'</span></button>'+
+  '<div class="dact"><button class="act try" data-try><span class="l">やってみる日を決める</span><span class="s">やってみる</span></button><button class="act" data-save="'+h.id+'" aria-pressed="'+isSaved(h.id)+'">♥ <span class="lbl">'+(isSaved(h.id)?'気になるに入れた':'気になる')+'</span></button>'+
    (navigator.share?'<button class="act" data-share>共有する</button>':'<button class="act" data-copy>リンクをコピー</button>')+
    '<span class="pn"><button class="act" data-open="'+prev.id+'" aria-label="前の趣味：'+esc(prev.name)+'">‹ <span class="lbl">前へ</span></button><button class="act" data-open="'+next.id+'" aria-label="次の趣味：'+esc(next.name)+'"><span class="lbl">次へ</span> ›</button></span></div>'+
   '<div class="dbody"><div class="dmain">'+
@@ -654,6 +674,7 @@ function close(){dlg.close()}
 dlg.addEventListener('close',()=>{cur='';document.title=baseTitle;if(/^#H\d+$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)});
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))return close();
   const h=byId[cur];if(!h)return;
+  if(e.target.closest('[data-try]')){const d=$('planD');if(d){d.scrollIntoView({behavior:'smooth',block:'center'});d.focus({preventScroll:true})}gc('start/try/'+h.id,'やってみる：'+h.name,true)}
   if(e.target.closest('[data-copy]')){const u=linkOf(h.id);gc('copy/'+h.id,'リンクをコピー：'+h.name,true);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('リンクをコピーしました'),()=>prompt('このリンクをコピーしてください',u))}
   {const a=e.target.closest('[data-go]');if(a)gc('start/'+a.dataset.go+'/'+h.id,'はじめの一歩：'+h.name,true)}
   {const c=e.target.closest('[data-cal]');if(c){gc('start/cal-'+c.dataset.cal+'/'+h.id,'予定に入れる：'+h.name,true);if(c.dataset.cal==='g')c.href=calURL(h);else{e.preventDefault();calICS(h);toast('予定のファイルを保存しました。開くとカレンダーに入ります')}}}

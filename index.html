@@ -500,14 +500,15 @@ function roll(){
   p.innerHTML='<div class="ptop"><button class="phb" data-open="'+h.id+'" aria-label="'+esc(h.name)+'をくわしく見る"><img class="ph" onerror="this.style.visibility=\'hidden\'" src="img/'+h.id+'.webp" alt="" width="132" height="132"></button><div class="pt"><span class="tag">'+esc(cat[h.cat].name)+'・'+esc(h.sub)+'</span>'+
   '<h2>'+esc(h.name)+'</h2><div class="orig">'+esc(h.orig)+'　発祥：'+esc(h.origin)+'</div></div></div>'+
   '<p class="sum">'+esc(h.summary)+'</p>'+
-  '<div class="facts"><div><small>始めるお金</small><strong>'+esc(CO[h.cost_start])+'</strong></div><div><small>人数</small><strong>'+esc(h.people)+'</strong></div><div><small>場所</small><strong>'+esc(h.inout)+'</strong></div></div>'+
+  '<div class="facts"><div><small>始めるお金</small><strong>'+esc(CO[h.cost_start])+'</strong></div><div><small>人数</small><strong>'+esc(PPL(h,1))+'</strong></div><div><small>場所</small><strong>'+esc(IO(h,1))+'</strong></div></div>'+
   '<div class="row"><button class="more" data-open="'+h.id+'">くわしく見る</button><button class="again" id="rollAgain">他の趣味をランダム表示</button><button class="heart" data-save="'+h.id+'" aria-pressed="'+isSaved(h.id)+'" aria-label="気になるに入れる">'+(isSaved(h.id)?'♥':'♡')+'</button></div>';
   p.classList.remove('pin');void p.offsetWidth;p.classList.add('pin');
 }
 $('pickCard').addEventListener('click',e=>{if(e.target.id==='rollAgain')roll()});
 
 /* 新しく加わった趣味 */
-function card(h){return '<button class="card" data-open="'+h.id+'">'+img(h,'',240)+(isSaved(h.id)?'<span class="on" aria-label="気になるに入れた趣味">'+HEART+'</span>':'')+'<span class="cb"><span class="c">'+esc(cat[h.cat].name)+'・'+esc(h.sub)+'</span><h3>'+esc(h.name)+'</h3><p>'+esc(h.summary)+'</p><span class="meta"><span>'+esc(CO[h.cost_start])+'</span><span>'+esc(h.people.replace(/（.*$/,''))+'</span><span>'+esc(h.inout)+'</span></span></span></button>'}
+const PPL=(h,sh)=>h.people==='どちらでも'?(sh?'一人でも複数でも':'一人でも、誰かとでも'):(sh?h.people.replace(/（.*$/,''):h.people),IO=(h,sh)=>h.inout==='どちらでも'?(sh?'屋内・屋外':'屋内でも屋外でも'):h.inout;
+function card(h){return '<button class="card" data-open="'+h.id+'">'+img(h,'',240)+(isSaved(h.id)?'<span class="on" aria-label="気になるに入れた趣味">'+HEART+'</span>':'')+'<span class="cb"><span class="c">'+esc(cat[h.cat].name)+'・'+esc(h.sub)+'</span><h3>'+esc(h.name)+'</h3><p>'+esc(h.summary)+'</p><span class="meta"><span>'+esc(CO[h.cost_start])+'</span><span>'+esc(PPL(h,1))+'</span><span>'+esc(IO(h,1))+'</span></span></span></button>'}
 const NB=D.lastBatch.map(h=>byId[h.id]).filter(Boolean);
 function drawNew(){
   if(!NB.length)return;
@@ -660,7 +661,7 @@ function open(id){
    '<section class="dsec"><h3>生まれと歴史</h3><div class="pills"><span><small>発祥</small>'+esc(h.origin)+'</span><span><small>時期</small>'+esc(h.era)+'</span></div><p>'+esc(h.history)+'</p><dl class="dl">'+row('盛んな国・地域',h.popular)+row('広がり',SC[h.scale])+'</dl></section>'+
   '</div>'+
   '<aside class="glance" aria-label="ひと目でわかる"><h3>ひと目でわかる</h3><dl>'+
-   g('始めるお金',esc(CO[h.cost_start]))+g('続けるお金（月）',esc(CO[h.cost_month]))+g('1回の時間',esc(h.time))+g('人数',esc(h.people))+g('屋内・屋外',esc(h.inout))+g('季節',esc(h.season))+
+   g('始めるお金',esc(CO[h.cost_start]))+g('続けるお金（月）',esc(CO[h.cost_month]))+g('1回の時間',esc(h.time))+g('人数',esc(PPL(h)))+g('屋内・屋外',esc(IO(h)))+g('季節',esc(h.season))+
    g('体力',meter(h.body)+BODY[h.body])+g('頭を使う',meter(h.mind)+MIND[h.mind])+g('年齢の目安',esc(h.age))+
   '</dl></aside></div>'+
   '<div class="dfoot">'+

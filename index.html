@@ -630,7 +630,7 @@ function calICS(h){const c=calInfo(h),x=t=>t.replace(/[\\;,]/g,m=>'\\'+m).replac
 function startHTML(h,row){const n=h.name,go=(k,u,t)=>'<a class="go" data-go="'+k+'" href="'+u+'" target="_blank" rel="noopener">'+t+'<span aria-hidden="true">↗</span></a>';
   return '<section class="dsec start"><h3>はじめの一歩</h3><ol class="steps">'+
   '<li><b>まず試してみる</b><p>'+esc(h.entry)+'</p><div class="gos">'+go('class','https://www.google.com/search?q='+q(n+' 体験 教室 初心者'),'体験会・教室を探す')+go('video','https://www.youtube.com/results?search_query='+q(n+' 初心者 やり方'),'入門動画を見る')+go('map','https://www.google.com/maps/search/?api=1&query='+q(n),'近くの場所を探す')+'</div>'+
-  '<div class="plan"><label for="planD">やってみる日を決める</label><input type="date" id="planD" value="'+nextSat()+'" min="'+ymd(new Date())+'"><a class="go cal" data-cal="g" href="#" target="_blank" rel="noopener">Googleカレンダーに入れる<span aria-hidden="true">↗</span></a>'+(window.top===window?'<button type="button" class="go cal" data-cal="ics">iPhone・Outlookなどに入れる</button>':'')+'</div></li>'+
+  '<div class="plan"><label for="planD">やってみる日を決める</label><input type="date" id="planD" value="'+nextSat()+'" min="'+ymd(new Date())+'"><a class="go cal" data-cal="g" href="#" target="_blank" rel="noopener">Googleカレンダーに入れる<span aria-hidden="true">↗</span></a>'+'</div></li>'+
   '<li><b>必要なものをそろえる</b><p>'+esc(h.gear)+'</p><p class="sm">始めるお金の目安：'+esc(CO[h.cost_start])+(h.place?'　場所：'+esc(h.place):'')+'</p></li>'+
   '<li><b>仲間を見つける</b><p>'+esc(h.community)+'</p><div class="gos">'+go('group','https://www.google.com/search?q='+q(n+' サークル 初心者 募集'),'サークル・イベントを探す')+'</div></li>'+
   '</ol>'+(h.contest&&h.contest!=='なし'?'<dl class="dl">'+row('大会・認定',h.contest)+'</dl>':'')+'</section>'}

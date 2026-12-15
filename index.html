@@ -344,9 +344,8 @@ dialog::backdrop{background:rgba(10,16,50,.55)}
 @media(max-width:480px){.dl{grid-template-columns:minmax(0,1fr)}.dl dt{border-bottom:0;padding-bottom:0}.dl dd{padding-top:2px}}
 .ladder{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:0}
 .ladder li{counter-increment:s;position:relative;padding:0 0 16px 46px;min-height:34px}
-.ladder li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:999px;background:var(--sky);color:var(--bluetx);font-weight:700;display:grid;place-items:center;font-family:"Zen Maru Gothic"}
-.ladder li:last-child::before{background:var(--blue);color:#fff}
-.ladder li:not(:last-child)::after{content:"";position:absolute;left:15px;top:32px;bottom:2px;width:2px;background:var(--line)}
+.ladder li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;box-sizing:border-box;border-radius:999px;border:2px solid var(--bluetx);background:transparent;color:var(--bluetx);font-weight:700;display:grid;place-items:center;font-family:"Zen Maru Gothic"}
+.ladder li:not(:last-child)::after{content:"";position:absolute;left:15px;top:30px;bottom:-2px;width:2px;background:var(--bluetx);opacity:.35}
 .ladder li:last-child{padding-bottom:0}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:st}
 .steps li{counter-increment:st;background:var(--sky);border-radius:16px;padding:14px 16px 14px 56px;position:relative}

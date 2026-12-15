@@ -185,7 +185,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <div class="qbox"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="名前やことばで探す" aria-label="名前やことばで探す"></div>
 <div class="frow"><span class="fl" id="l-cat">分類</span><div class="seg" data-f="cat" id="catChips" role="group" aria-labelledby="l-cat"></div></div>
 <div class="fgrid">
-<div class="frow"><span class="fl" id="l-cost">始めるお金</span><div class="seg" data-f="cost" role="group" aria-labelledby="l-cost"><button type="button" data-v="0" aria-pressed="false">ほぼ0円</button><button type="button" data-v="1" aria-pressed="false">5千円まで</button><button type="button" data-v="2" aria-pressed="false">3万円まで</button></div></div>
+<div class="frow"><span class="fl" id="l-cost">始めるお金</span><div class="seg" data-f="cost" role="group" aria-labelledby="l-cost"><button type="button" data-v="0" aria-pressed="false">ほぼ0円</button><button type="button" data-v="1" aria-pressed="false">〜5千円</button><button type="button" data-v="2" aria-pressed="false">〜3万円</button><button type="button" data-v="3" aria-pressed="false">3万円〜</button></div></div>
 <div class="frow"><span class="fl" id="l-people">人数</span><div class="seg" data-f="people" role="group" aria-labelledby="l-people"><button type="button" data-v="solo" aria-pressed="false">一人でできる</button><button type="button" data-v="group" aria-pressed="false">誰かと一緒に</button></div></div>
 <div class="frow"><span class="fl" id="l-io">場所</span><div class="seg" data-f="io" role="group" aria-labelledby="l-io"><button type="button" data-v="屋内" aria-pressed="false">屋内</button><button type="button" data-v="屋外" aria-pressed="false">屋外</button></div></div>
 <div class="frow"><span class="fl" id="l-body">体の使い方</span><div class="seg" data-f="body" role="group" aria-labelledby="l-body"><button type="button" data-v="1" aria-pressed="false">あまり使わない</button><button type="button" data-v="2" aria-pressed="false">ほどほど</button><button type="button" data-v="3" aria-pressed="false">しっかり動く</button></div></div>
@@ -522,12 +522,12 @@ const easyOK=h=>h.cost_start<=1&&solo(h);
 function drawEasy(){const all=H.filter(easyOK);if(!all.length)return;const d=new Date(),seed=d.getFullYear()*1000+d.getMonth()*40+d.getDate();
   const rnd=h=>{let x=seed;for(const c of h.id)x=(x*31+c.charCodeAt(0))%2147483647;x=(x*48271)%2147483647;return x};
   const pick=all.slice().sort((a,b)=>rnd(a)-rnd(b)).slice(0,12);$('easy').hidden=false;$('easyRail').innerHTML=pick.map(card).join('')}
-$('easyAll').addEventListener('click',()=>{for(const k in st)st[k]='';$('q').value='';st.cost='1';st.people='solo';syncSeg();draw();$('find').scrollIntoView({behavior:'smooth'})});
+$('easyAll').addEventListener('click',()=>{for(const k in st)st[k]='';$('q').value='';st.cost='01';st.people='solo';syncSeg();draw();$('find').scrollIntoView({behavior:'smooth'})});
 
 /* 条件で探す */
 const st={q:'',cat:'',sub:'',cost:'',people:'',io:'',body:'',mind:''};
 $('catChips').innerHTML=C.map(c=>'<button type="button" data-v="'+c.id+'" aria-pressed="false">'+esc(c.name)+'</button>').join('');
-const LBL={cat:v=>cat[v].name,sub:v=>v,cost:v=>['ほぼ0円','5千円まで','3万円まで'][v],people:v=>v==='solo'?'一人でできる':'誰かと一緒に',io:v=>v,body:v=>['','体はあまり使わない','ほどほどに動く','しっかり動く'][v],mind:v=>v==='1'?'気楽に楽しむ':'じっくり考える'};
+const LBL={cat:v=>cat[v].name,sub:v=>v,cost:v=>({'0':'始めるお金 ほぼ0円','1':'始めるお金 〜5千円','2':'始めるお金 〜3万円','3':'始めるお金 3万円〜','01':'始めるお金 5千円以内'})[v],people:v=>v==='solo'?'一人でできる':'誰かと一緒に',io:v=>v,body:v=>['','体はあまり使わない','ほどほどに動く','しっかり動く'][v],mind:v=>v==='1'?'気楽に楽しむ':'じっくり考える'};
 function syncSeg(){for(const g of document.querySelectorAll('.seg[data-f]'))for(const b of g.children)b.setAttribute('aria-pressed',st[g.dataset.f]===b.dataset.v)}
 document.querySelector('.finder').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const f=b.closest('.seg').dataset.f;st[f]=st[f]===b.dataset.v?'':b.dataset.v;if(f==='cat')st.sub='';syncSeg();draw()});
 $('q').addEventListener('input',()=>{st.q=$('q').value.trim();draw()});
@@ -543,7 +543,7 @@ const PAGE=12;let shown=PAGE,lastKey='';
 $('more').addEventListener('click',()=>{const n=shown;shown+=PAGE;draw();const c=$('grid').children[n];if(c)c.focus({preventScroll:true})});
 function draw(){
   const {q,cat:ct,cost:c,people:p,io,body:b,mind:m}=st;
-  const r=H.filter(h=>(!ct||h.cat===ct)&&(!st.sub||h.sub===st.sub)&&(c===''||h.cost_start<=+c)&&(!p||(p==='solo'?solo(h):group(h)))&&(!io||h.inout===io||h.inout==='どちらでも')&&(!b||h.body===+b)&&(!m||(m==='1'?h.mind<=1:h.mind>=3))&&(!q||[h.name,h.orig,h.alias,h.summary,h.history,h.gear,h.sub,cat[h.cat].name].join(' ').includes(q)));
+  const r=H.filter(h=>(!ct||h.cat===ct)&&(!st.sub||h.sub===st.sub)&&(c===''||c.includes(String(h.cost_start)))&&(!p||(p==='solo'?solo(h):group(h)))&&(!io||h.inout===io||h.inout==='どちらでも')&&(!b||h.body===+b)&&(!m||(m==='1'?h.mind<=1:h.mind>=3))&&(!q||[h.name,h.orig,h.alias,h.summary,h.history,h.gear,h.sub,cat[h.cat].name].join(' ').includes(q)));
   r.sort(SORTS[sortBy]||SORTS.id);
   $('hits').textContent=r.length;
   const on=Object.keys(st).filter(k=>st[k]!=='');

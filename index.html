@@ -45,27 +45,29 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <style>
 .top{background:var(--blue);color:#fff}
 .top .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
-.logo{font-family:"Zen Maru Gothic";font-weight:900;font-size:22px;color:#fff;text-decoration:none;letter-spacing:.04em;white-space:nowrap}
+.logo{flex:none;font-family:"Zen Maru Gothic";font-weight:900;font-size:22px;color:#fff;text-decoration:none;letter-spacing:.04em;white-space:nowrap}
 .nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;align-items:center}
 .nav a,.nav button{color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap;font-size:15px;background:none;border:0;min-height:44px;display:inline-flex;align-items:center;gap:4px}
 .nav a:hover,.nav button:hover{background:rgba(255,255,255,.15)}
-.nav .sv b{background:var(--tomato);border-radius:999px;font-size:12px;padding:0 7px;line-height:20px;min-width:20px;text-align:center}
+.nav .sv{position:relative;width:44px;justify-content:center;padding:0}
+.nav .sv b{position:absolute;top:4px;right:0;background:var(--tomato);border-radius:999px;font-size:11px;padding:0 5px;line-height:18px;min-width:18px;text-align:center;font-weight:700}
 .nav .sv b:empty{display:none}
 .nav .th{border:1.5px solid rgba(255,255,255,.5);font-size:13px;padding:6px 12px;min-height:36px;margin-left:6px}
 @media(min-width:900px){.top{position:sticky;top:0;z-index:5}}
-@media(max-width:600px){.top .wrap{gap:10px}.nav a,.nav button{padding:10px 8px;font-size:14px}}
+@media(max-width:600px){.top .wrap{gap:10px}.nav a{display:none!important}.nav{overflow:visible}}
 </style>
 <header class="top"><div class="wrap">
 <a class="logo" href="#">趣味大全</a>
-<nav class="nav scroll" aria-label="ページ内の移動"><a href="#new" id="navNew" hidden>新着</a><a href="#find">条件で探す</a><a href="#map">地図で探す</a><a href="#tree">分類表</a><a href="#find" class="sv" id="navSaved">♥ 気になる<b id="nSaved"></b></a><button class="th" id="theme" type="button">ダーク表示</button></nav>
+<nav class="nav scroll" aria-label="ページ内の移動"><a href="#new" id="navNew" hidden>新着</a><a href="#find">条件で探す</a><a href="#map">地図で探す</a><a href="#tree">分類表</a><button class="sv" id="navSaved" type="button" aria-label="気になる趣味の一覧を開く" title="気になる趣味"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6h2c.8-1.4 2.3-2.6 4.4-2.6 3.7 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg><b id="nSaved"></b></button><button class="th" id="theme" type="button">ダーク表示</button></nav>
 </div></header>
 
 <style>
-.hero{background:var(--blue);color:#fff;padding:28px 0 56px}
+.hero{background:var(--blue);color:#fff;padding:40px 0 72px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
 .hero h1{font-size:clamp(40px,7vw,64px);font-weight:900;letter-spacing:.02em}
 .hero p{font-size:17px;max-width:30em;margin:16px 0 24px;opacity:.92}
-.count{display:flex;gap:28px;margin:0 0 28px}
+.count{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:420px;margin:0 0 28px}
+.count div{white-space:nowrap}
 .count b{display:block;font-family:"Zen Maru Gothic";font-size:40px;line-height:1}
 .count span{font-size:13px;opacity:.85}
 .btn{background:var(--tomato);color:#fff;border:0;border-radius:999px;padding:14px 26px;font-weight:700;min-height:48px}
@@ -106,52 +108,71 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 </div></section>
 
 <style>
-.sec{padding:56px 0}
-.sec h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
-.lead{color:var(--sub);margin:0 0 24px}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,250px);gap:16px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity}
+.sec{padding:64px 0}
+.sec+.sec{border-top:1px solid var(--line)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sec h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:6px}
+.lead{color:var(--sub);margin:0}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,240px);gap:16px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x proximity}
 .rail .card{scroll-snap-align:start}
-.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-bottom:16px}
-.filters label{display:flex;flex-direction:column;font-size:13px;color:var(--sub);gap:4px;font-weight:500}
-.filters select,.filters input{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);min-height:46px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:500}
-.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 16px}
-.bar b{font-family:"Zen Maru Gothic";font-size:22px}
-.bar .tools{display:flex;gap:8px;flex-wrap:wrap}
-.ghost.svf[aria-pressed=true]{background:var(--tomato);border-color:var(--tomato);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
-.card{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s;position:relative}
-.card:hover{border-color:var(--blue);transform:translateY(-2px)}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--sky);margin-bottom:6px}
+.rnav{display:flex;gap:8px}
+.rnav button{width:44px;height:44px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-size:20px;line-height:1}
+.rnav button:hover{border-color:var(--blue)}
+@media(max-width:600px){.rnav{display:none}}
+/* 条件で探す */
+.finder{background:var(--sky);border-radius:24px;padding:24px;display:grid;gap:18px}
+.qbox{position:relative}
+.qbox svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--sub)}
+.qbox input{width:100%;border:2px solid transparent;border-radius:999px;padding:12px 20px 12px 50px;background:var(--card);min-height:54px;font-size:17px;box-shadow:0 1px 0 var(--line)}
+.qbox input:focus{border-color:var(--blue);outline:0}
+.frow{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;align-items:start}
+.fl{font-size:14px;font-weight:700;color:var(--sub);padding-top:8px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px;border-top:1px solid var(--line);padding-top:18px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:40px;font-size:15px;font-weight:500;white-space:nowrap}
+.seg button:hover{border-color:var(--blue)}
+.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+@media(max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.finder{padding:16px;border-radius:18px;gap:14px}.frow{grid-template-columns:minmax(0,1fr);gap:6px}.fl{padding-top:0;font-size:13px}.seg button{font-size:14px;padding:6px 12px}.seg[data-f=cat]{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px;scrollbar-width:none}.qbox input{font-size:16px}}
+.bar{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:20px 0 16px;min-height:44px}
+.bar .hits b{font-family:"Zen Maru Gothic";font-size:26px;margin-right:2px}
+.active{display:flex;flex-wrap:wrap;gap:6px}
+.active button{border:0;background:var(--sky);color:var(--bluetx);border-radius:999px;padding:4px 10px 4px 12px;font-size:13px;font-weight:700;min-height:32px}
+.active button::after{content:"×";margin-left:6px;opacity:.7}
+.link{background:none;border:0;color:var(--bluetx);text-decoration:underline;font-weight:700;font-size:14px;padding:8px 4px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.card{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:0;display:flex;flex-direction:column;overflow:hidden;transition:transform .15s,border-color .15s,box-shadow .15s;position:relative}
+.card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,30,90,.10)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--sky);display:block}
+.card .cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
 .card .c{font-size:12px;color:var(--bluetx);font-weight:700}
-.card h3{font-size:22px}
-.card p{margin:0;font-size:14px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.card .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.card h3{font-size:20px;line-height:1.3}
+.card p{margin:2px 0 0;font-size:14px;line-height:1.65;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .meta{display:flex;gap:6px;flex-wrap:nowrap;overflow:hidden;margin-top:auto;padding-top:10px}
+.card .meta span{white-space:nowrap}
 .card .meta span{font-size:12px;background:var(--sky);border-radius:999px;padding:2px 10px}
-.card .on{position:absolute;top:26px;right:26px;background:var(--tomato);color:#fff;border-radius:999px;width:30px;height:30px;display:grid;place-items:center;font-size:15px}
-.empty{padding:32px;text-align:center;border:2px dashed var(--line);border-radius:18px;color:var(--sub)}
+.card .on{position:absolute;top:10px;right:10px;background:var(--tomato);color:#fff;border-radius:999px;width:30px;height:30px;display:grid;place-items:center}
+.empty{grid-column:1/-1;padding:32px;text-align:center;border:2px dashed var(--line);border-radius:18px;color:var(--sub)}
 </style>
 <section class="sec" id="new" hidden><div class="wrap">
-<h2>新しく加わった趣味</h2>
-<p class="lead" id="newLead"></p>
+<div class="sh"><div><h2>新しく加わった趣味</h2><p class="lead" id="newLead"></p></div><div class="rnav"><button type="button" data-rail="-1" aria-label="前へ">‹</button><button type="button" data-rail="1" aria-label="次へ">›</button></div></div>
 <div class="rail" id="newRail"></div>
 </div></section>
 
 <section class="sec" id="find"><div class="wrap">
-<h2>条件で探す</h2>
-<p class="lead">大分類を選び、お金や人数、体の使い方で絞り込めます。</p>
-<div class="chips" id="catChips" role="group" aria-label="大分類"></div>
-<div class="filters">
-<label>ことばで探す<input id="q" type="search" placeholder="例：結ぶ、星、宝探し"></label>
-<label>始めるお金<select id="fCost"><option value="">こだわらない</option><option value="0">ほぼ0円</option><option value="1">5千円まで</option><option value="2">3万円まで</option></select></label>
-<label>人数<select id="fPeople"><option value="">こだわらない</option><option value="solo">一人でできる</option><option value="group">誰かと一緒に</option></select></label>
-<label>場所<select id="fIn"><option value="">こだわらない</option><option value="屋内">屋内</option><option value="屋外">屋外</option></select></label>
-<label>体の使い方<select id="fBody"><option value="">こだわらない</option><option value="1">体はあまり使わない</option><option value="2">ほどほどに動く</option><option value="3">しっかり動く</option></select></label>
-<label>頭の使い方<select id="fMind"><option value="">こだわらない</option><option value="1">気楽に楽しむ</option><option value="3">じっくり考える</option></select></label>
+<div class="sh"><div><h2>条件で探す</h2><p class="lead">ことばや分類、お金・人数・体の使い方で絞り込めます。もう一度押すと外れます。</p></div></div>
+<div class="finder">
+<div class="qbox"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="名前やことばで探す" aria-label="名前やことばで探す"></div>
+<div class="frow"><span class="fl" id="l-cat">分類</span><div class="seg" data-f="cat" id="catChips" role="group" aria-labelledby="l-cat"></div></div>
+<div class="fgrid">
+<div class="frow"><span class="fl" id="l-cost">始めるお金</span><div class="seg" data-f="cost" role="group" aria-labelledby="l-cost"><button type="button" data-v="0" aria-pressed="false">ほぼ0円</button><button type="button" data-v="1" aria-pressed="false">5千円まで</button><button type="button" data-v="2" aria-pressed="false">3万円まで</button></div></div>
+<div class="frow"><span class="fl" id="l-people">人数</span><div class="seg" data-f="people" role="group" aria-labelledby="l-people"><button type="button" data-v="solo" aria-pressed="false">一人でできる</button><button type="button" data-v="group" aria-pressed="false">誰かと一緒に</button></div></div>
+<div class="frow"><span class="fl" id="l-io">場所</span><div class="seg" data-f="io" role="group" aria-labelledby="l-io"><button type="button" data-v="屋内" aria-pressed="false">屋内</button><button type="button" data-v="屋外" aria-pressed="false">屋外</button></div></div>
+<div class="frow"><span class="fl" id="l-body">体の使い方</span><div class="seg" data-f="body" role="group" aria-labelledby="l-body"><button type="button" data-v="1" aria-pressed="false">あまり使わない</button><button type="button" data-v="2" aria-pressed="false">ほどほど</button><button type="button" data-v="3" aria-pressed="false">しっかり動く</button></div></div>
+<div class="frow"><span class="fl" id="l-mind">頭の使い方</span><div class="seg" data-f="mind" role="group" aria-labelledby="l-mind"><button type="button" data-v="1" aria-pressed="false">気楽に楽しむ</button><button type="button" data-v="3" aria-pressed="false">じっくり考える</button></div></div>
 </div>
-<div class="bar"><span><b id="hits">…</b> 件</span><span class="tools"><button class="ghost svf" id="onlySaved" aria-pressed="false">♥ 気になるだけ</button><button class="ghost" id="reset">条件をクリア</button></span></div>
+</div>
+<div class="bar" aria-live="polite"><span class="hits"><b id="hits">…</b>件</span><span class="active" id="active"></span><button class="link" id="reset" type="button" hidden>条件をすべて外す</button></div>
 <div class="grid" id="grid"></div>
 </div></section>
 
@@ -294,10 +315,33 @@ details.srcs summary{cursor:pointer;font-weight:700;font-family:"Zen Maru Gothic
 .src{font-size:14px;margin:10px 0 0;padding-left:1.4em;display:grid;gap:6px}
 .src a{color:var(--bluetx);word-break:break-all}
 .src small{display:block;color:var(--sub);font-size:12px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;z-index:20;pointer-events:none}
+/* 気になる一覧（右から出るパネル） */
+dialog.drawer{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(420px,100vw);max-width:100vw;border-radius:24px 0 0 24px;display:none;flex-direction:column;overflow:hidden}
+dialog.drawer[open]{display:flex;animation:slidein .22s ease-out}
+@keyframes slidein{from{transform:translateX(40px);opacity:.4}to{transform:none;opacity:1}}
+@media(max-width:600px){dialog.drawer{border-radius:0}}
+.dwh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 20px 16px 24px;border-bottom:1px solid var(--line)}
+.dwh h2{font-size:24px}
+.dwh h2 small{font-family:"Noto Sans JP";font-size:14px;color:var(--sub);margin-left:8px;font-weight:500}
+.dwx{width:44px;height:44px;border-radius:999px;border:0;background:var(--sky);font-size:22px;line-height:1}
+.dwb{flex:1;overflow:auto;padding:16px 16px 8px;display:grid;gap:10px;align-content:start}
+.svr{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:8px 8px 8px 8px}
+.svr:hover{border-color:var(--blue)}
+.svr .mini{border:0;padding:0;min-height:0}
+.svr .rm{width:44px;height:44px;border-radius:999px;border:0;background:transparent;color:var(--tomato)}
+.svr .rm:hover{background:var(--sky)}
+.dwe{color:var(--sub);text-align:center;padding:40px 16px;line-height:1.9}
+.dwe b{display:block;font-family:"Zen Maru Gothic";font-size:18px;color:var(--ink);margin-bottom:6px}
+.dwf{margin:0;padding:12px 24px 20px;font-size:12px;color:var(--sub);border-top:1px solid var(--line)}
+.toast{position:fixed;inset:auto auto 24px 50%;margin:0;border:0;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;z-index:20;pointer-events:none}
 </style>
 <dialog id="dlg" aria-labelledby="dTitle"></dialog>
-<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="savedDlg" class="drawer" aria-labelledby="svTitle">
+<div class="dwh"><h2 id="svTitle">気になる趣味</h2><button class="dwx" type="button" aria-label="閉じる">×</button></div>
+<div class="dwb" id="svList"></div>
+<p class="dwf">「気になる」に入れた趣味は、このブラウザの中にだけ保存されます。</p>
+</dialog>
+<div class="toast" id="toast" role="status" popover="manual"></div>
 
 <script>
 /* テーマ切り替え（ほかのサイトと同じく、選んだ表示をブラウザに覚える） */
@@ -316,6 +360,7 @@ const cat=Object.fromEntries(C.map(c=>[c.id,c]));
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const $=id=>document.getElementById(id);
 const meter=n=>'<span class="meter" aria-hidden="true">'+[1,2,3].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</span>';
+const HEART='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6h2c.8-1.4 2.3-2.6 4.4-2.6 3.7 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>';
 const BODY=['','あまり使わない','ほどほど','しっかり'],MIND=['','気楽','ほどほど','じっくり考える'];
 const solo=h=>/一人|どちらでも/.test(h.people), group=h=>/二人|少人数|大勢|どちらでも/.test(h.people);
 const img=(h,cls,w)=>'<img class="'+cls+'" onerror="this.style.visibility=\'hidden\'" src="img/'+h.id+'.webp" alt="" loading="lazy" width="'+w+'" height="'+w+'">';
@@ -328,12 +373,21 @@ const KEY='shumi-saved';
 let saved=[];try{saved=(JSON.parse(localStorage.getItem(KEY)||'[]')||[]).filter(i=>byId[i])}catch(e){}
 const isSaved=id=>saved.includes(id);
 function toggleSave(id){saved=isSaved(id)?saved.filter(x=>x!==id):saved.concat(id);try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}syncSaved();toast(isSaved(id)?'「気になる」に入れました':'「気になる」から外しました')}
+const svd=$('savedDlg');
+function drawSaved(){
+  const list=saved.slice().reverse().map(i=>byId[i]).filter(Boolean);
+  $('svTitle').innerHTML='気になる趣味'+(list.length?'<small>'+list.length+'件</small>':'');
+  $('svList').innerHTML=list.length?list.map(x=>'<div class="svr"><button class="mini" data-open="'+x.id+'">'+img(x,'',56)+'<span><b>'+esc(x.name)+'</b><small>'+esc(cat[x.cat].name)+'・'+esc(x.sub)+'</small></span></button><button class="rm" data-save="'+x.id+'" aria-pressed="true" aria-label="'+esc(x.name)+'を気になるから外す" title="外す">'+HEART+'</button></div>').join(''):'<div class="dwe"><b>まだ入っていません</b>趣味のページで「♥ 気になる」を押すと、<br>ここに集まります。</div>';
+}
+$('navSaved').addEventListener('click',()=>{drawSaved();svd.showModal()});
+svd.addEventListener('click',e=>{if(e.target===svd||e.target.closest('.dwx'))svd.close()});
 function syncSaved(){
   $('nSaved').textContent=saved.length||'';
   for(const b of document.querySelectorAll('[data-save]')){const on=isSaved(b.dataset.save);b.setAttribute('aria-pressed',on);const l=b.querySelector('.lbl');if(l)l.textContent=on?'気になるに入れた':'気になる';else b.textContent=on?'♥':'♡'}
+  if(svd.open)drawSaved();
   draw();
 }
-let tt;function toast(s){const t=$('toast');t.textContent=s;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,1800)}
+let tt;function toast(s){const t=$('toast');t.textContent=s;clearTimeout(tt);try{t.hidePopover()}catch(e){}try{t.showPopover()}catch(e){}tt=setTimeout(()=>{try{t.hidePopover()}catch(e){}},1800)}
 
 /* ランダムの1件 */
 let last='';
@@ -352,7 +406,7 @@ $('rollTop').addEventListener('click',roll);
 $('pickCard').addEventListener('click',e=>{if(e.target.id==='rollAgain')roll()});
 
 /* 新しく加わった趣味 */
-function card(h){return '<button class="card" data-open="'+h.id+'">'+img(h,'',200).replace('height="200"','height="150"')+(isSaved(h.id)?'<span class="on" aria-label="気になるに入れた趣味">♥</span>':'')+'<span class="c">'+esc(cat[h.cat].name)+'・'+esc(h.sub)+'</span><h3>'+esc(h.name)+'</h3><p>'+esc(h.summary)+'</p><span class="meta"><span>'+esc(CO[h.cost_start])+'</span><span>'+esc(h.people)+'</span><span>'+esc(h.inout)+'</span></span></button>'}
+function card(h){return '<button class="card" data-open="'+h.id+'">'+img(h,'',240).replace('height="240"','height="180"')+(isSaved(h.id)?'<span class="on" aria-label="気になるに入れた趣味">'+HEART+'</span>':'')+'<span class="cb"><span class="c">'+esc(cat[h.cat].name)+'・'+esc(h.sub)+'</span><h3>'+esc(h.name)+'</h3><p>'+esc(h.summary)+'</p><span class="meta"><span>'+esc(CO[h.cost_start])+'</span><span>'+esc(h.people)+'</span><span>'+esc(h.inout)+'</span></span></span></button>'}
 const NB=D.lastBatch.map(h=>byId[h.id]).filter(Boolean);
 function drawNew(){
   if(!NB.length)return;
@@ -363,22 +417,25 @@ function drawNew(){
 }
 
 /* 条件で探す */
-const st={cat:'',saved:false};
-$('catChips').innerHTML='<button class="chip" aria-pressed="true" data-c="">すべて</button>'+C.map(c=>'<button class="chip" aria-pressed="false" data-c="'+c.id+'">'+esc(c.name)+'</button>').join('');
-$('catChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.cat=b.dataset.c;for(const x of $('catChips').children)x.setAttribute('aria-pressed',x===b);draw()});
-const ids=['q','fCost','fPeople','fIn','fBody','fMind'];
-for(const i of ids)$(i).addEventListener('input',draw);
-function setOnlySaved(v){st.saved=v;$('onlySaved').setAttribute('aria-pressed',v);draw()}
-$('onlySaved').addEventListener('click',()=>setOnlySaved(!st.saved));
-$('navSaved').addEventListener('click',()=>setOnlySaved(true));
-$('reset').addEventListener('click',()=>{for(const i of ids)$(i).value='';st.cat='';for(const x of $('catChips').children)x.setAttribute('aria-pressed',x.dataset.c==='');setOnlySaved(false)});
+const st={q:'',cat:'',cost:'',people:'',io:'',body:'',mind:''};
+$('catChips').innerHTML=C.map(c=>'<button type="button" data-v="'+c.id+'" aria-pressed="false">'+esc(c.name)+'</button>').join('');
+const LBL={cat:v=>cat[v].name,cost:v=>['ほぼ0円','5千円まで','3万円まで'][v],people:v=>v==='solo'?'一人でできる':'誰かと一緒に',io:v=>v,body:v=>['','体はあまり使わない','ほどほどに動く','しっかり動く'][v],mind:v=>v==='1'?'気楽に楽しむ':'じっくり考える'};
+function syncSeg(){for(const g of document.querySelectorAll('.seg[data-f]'))for(const b of g.children)b.setAttribute('aria-pressed',st[g.dataset.f]===b.dataset.v)}
+document.querySelector('.finder').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const f=b.closest('.seg').dataset.f;st[f]=st[f]===b.dataset.v?'':b.dataset.v;syncSeg();draw()});
+$('q').addEventListener('input',()=>{st.q=$('q').value.trim();draw()});
+$('active').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;st[b.dataset.k]='';if(b.dataset.k==='q')$('q').value='';syncSeg();draw()});
+$('reset').addEventListener('click',()=>{for(const k in st)st[k]='';$('q').value='';syncSeg();draw()});
 function draw(){
-  const q=$('q').value.trim(),c=$('fCost').value,p=$('fPeople').value,io=$('fIn').value,b=$('fBody').value,m=$('fMind').value;
-  const r=H.filter(h=>(!st.saved||isSaved(h.id))&&(!st.cat||h.cat===st.cat)&&(c===''||h.cost_start<=+c)&&(!p||(p==='solo'?solo(h):group(h)))&&(!io||h.inout===io||h.inout==='どちらでも')&&(!b||h.body===+b)&&(!m||(m==='1'?h.mind<=1:h.mind>=3))&&(!q||[h.name,h.orig,h.alias,h.summary,h.history,h.gear,h.sub,cat[h.cat].name].join(' ').includes(q)));
+  const {q,cat:ct,cost:c,people:p,io,body:b,mind:m}=st;
+  const r=H.filter(h=>(!ct||h.cat===ct)&&(c===''||h.cost_start<=+c)&&(!p||(p==='solo'?solo(h):group(h)))&&(!io||h.inout===io||h.inout==='どちらでも')&&(!b||h.body===+b)&&(!m||(m==='1'?h.mind<=1:h.mind>=3))&&(!q||[h.name,h.orig,h.alias,h.summary,h.history,h.gear,h.sub,cat[h.cat].name].join(' ').includes(q)));
   $('hits').textContent=r.length;
-  $('grid').innerHTML=r.length?r.map(card).join(''):'<div class="empty">'+(st.saved&&!saved.length?'まだ「気になる」に入れた趣味がありません。趣味のページの「♡ 気になる」を押すと、ここに集まります。':'この条件に合う趣味は、まだ収録されていません。条件を一つゆるめてみてください。')+'</div>';
+  const on=Object.keys(st).filter(k=>st[k]!=='');
+  $('active').innerHTML=on.map(k=>'<button type="button" data-k="'+k+'" aria-label="条件「'+esc(k==='q'?st.q:LBL[k](st[k]))+'」を外す">'+esc(k==='q'?'「'+st.q+'」':LBL[k](st[k]))+'</button>').join('');
+  $('reset').hidden=!on.length;
+  $('grid').innerHTML=r.length?r.map(card).join(''):'<div class="empty">この条件に合う趣味は、まだ収録されていません。条件を一つ外してみてください。</div>';
   if(NB.length)$('newRail').innerHTML=NB.map(card).join('');
 }
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rail]');if(b){const r=$('newRail');r.scrollBy({left:+b.dataset.rail*r.clientWidth*.8,behavior:'smooth'})}});
 
 /* 地図 */
 const X=lon=>(lon+180)/360*1000, Y=lat=>(90-lat)/180*500;

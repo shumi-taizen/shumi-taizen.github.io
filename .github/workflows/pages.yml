@@ -1,0 +1,28 @@
+name: 趣味ごとの共有ページを作る
+# 趣味のデータか挿絵が変わったら、h/ と og/ と sitemap.xml を作り直してコミットする
+on:
+  push:
+    branches: [main]
+    paths: ["data/**", "img/**", "tools/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python3 tools/build_pages.py
+      - name: 変わっていればコミット
+        run: |
+          git add h og sitemap.xml
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898273+github-actions[bot]@users.noreply.github.com" commit -m "趣味ごとの共有ページを更新"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done

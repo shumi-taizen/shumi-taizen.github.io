@@ -456,7 +456,7 @@ $('treeBox').innerHTML=C.map(c=>{const hs=H.filter(h=>h.cat===c.id);return '<div
 /* 趣味の個別ページ */
 const dlg=$('dlg');
 const SITE='https://shumi-taizen.github.io/';
-const linkOf=id=>(/\.github\.io$/.test(location.hostname)?location.origin+location.pathname:SITE)+'#'+id;
+const linkOf=id=>SITE+'h/'+id+'/'; /* 趣味ごとの共有ページ（共有画像つき）。開くとトップの #H001 へ移る */
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
 const baseTitle=document.title;
 let cur='';

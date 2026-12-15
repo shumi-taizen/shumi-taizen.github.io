@@ -22,6 +22,7 @@
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#2347c8">
+<script>/* アクセス解析（GoatCounter）。公開サイトでだけ数える */if(location.hostname==='shumi-taizen.github.io'){var g=document.createElement('script');g.async=true;g.src='assets/count.js';g.setAttribute('data-goatcounter','https://shumitaizen.goatcounter.com/count');document.head.appendChild(g)}</script>
 <script>try{var t=localStorage.getItem('shumi-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
@@ -372,7 +373,7 @@ $('nP').textContent=new Set(H.filter(h=>h.lat!=null).map(h=>h.origin.replace(/�
 const KEY='shumi-saved';
 let saved=[];try{saved=(JSON.parse(localStorage.getItem(KEY)||'[]')||[]).filter(i=>byId[i])}catch(e){}
 const isSaved=id=>saved.includes(id);
-function toggleSave(id){saved=isSaved(id)?saved.filter(x=>x!==id):saved.concat(id);try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}syncSaved();toast(isSaved(id)?'「気になる」に入れました':'「気になる」から外しました')}
+function toggleSave(id){saved=isSaved(id)?saved.filter(x=>x!==id):saved.concat(id);if(isSaved(id))gc('save/'+id,'気になる：'+byId[id].name,true);try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}syncSaved();toast(isSaved(id)?'「気になる」に入れました':'「気になる」から外しました')}
 const svd=$('savedDlg');
 function drawSaved(){
   const list=saved.slice().reverse().map(i=>byId[i]).filter(Boolean);
@@ -387,6 +388,7 @@ function syncSaved(){
   if(svd.open)drawSaved();
   draw();
 }
+const gc=(path,title,event)=>{try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path,title,event:!!event})}catch(e){}};
 let tt;function toast(s){const t=$('toast');t.textContent=s;clearTimeout(tt);try{t.hidePopover()}catch(e){}try{t.showPopover()}catch(e){}tt=setTimeout(()=>{try{t.hidePopover()}catch(e){}},1800)}
 
 /* ランダムの1件 */
@@ -494,14 +496,15 @@ function open(id){
   if(!dlg.open)dlg.showModal();
   dlg.scrollTop=0;
   document.title=h.name+'｜趣味大全';
+  gc('/h/'+id+'/',h.name);
   if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
 }
 function close(){dlg.close()}
 dlg.addEventListener('close',()=>{cur='';document.title=baseTitle;if(/^#H\d+$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)});
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))return close();
   const h=byId[cur];if(!h)return;
-  if(e.target.closest('[data-copy]')){const u=linkOf(h.id);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('リンクをコピーしました'),()=>prompt('このリンクをコピーしてください',u))}
-  if(e.target.closest('[data-share]'))navigator.share({title:h.name+'｜趣味大全',text:h.summary,url:linkOf(h.id)}).catch(()=>{});
+  if(e.target.closest('[data-copy]')){const u=linkOf(h.id);gc('copy/'+h.id,'リンクをコピー：'+h.name,true);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('リンクをコピーしました'),()=>prompt('このリンクをコピーしてください',u))}
+  if(e.target.closest('[data-share]'))gc('share/'+h.id,'共有：'+h.name,true),navigator.share({title:h.name+'｜趣味大全',text:h.summary,url:linkOf(h.id)}).catch(()=>{});
 });
 dlg.addEventListener('keydown',e=>{if(!cur||e.target.closest('input,select'))return;const i=H.indexOf(byId[cur]);if(e.key==='ArrowRight')open(H[(i+1)%H.length].id);if(e.key==='ArrowLeft')open(H[(i-1+H.length)%H.length].id)});
 document.addEventListener('click',e=>{const s=e.target.closest('[data-save]');if(s){e.preventDefault();toggleSave(s.dataset.save);return}const t=e.target.closest('[data-open]');if(t){e.preventDefault();open(t.dataset.open)}});

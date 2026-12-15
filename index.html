@@ -390,11 +390,14 @@ button.go{cursor:pointer;font-family:inherit}
 .vplay{all:unset;position:absolute;inset:0;cursor:pointer;display:grid;place-items:center}
 .vplay::after{content:"";width:64px;height:64px;border-radius:50%;background:var(--tomato) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/30px no-repeat;box-shadow:0 4px 14px #0005;transition:transform .15s}
 .vplay:hover::after,.vplay:focus-visible::after{transform:scale(1.08)}.vplay:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.vlink{display:block;color:inherit;text-decoration:none}
+.vlink:hover .vplay::after{transform:scale(1.08)}.vlink:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.vopen{display:block;margin-top:6px;color:var(--bluetx);font-weight:700;font-size:13px}
 .vid figcaption{padding:10px 14px 12px;font-size:14px;line-height:1.45}
 .vid figcaption .k{display:inline-block;background:var(--sky);color:var(--bluetx);font-weight:700;font-size:13px;border-radius:999px;padding:1px 10px;margin-bottom:4px}
 .vid figcaption b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.vid figcaption small{color:var(--sub);font-size:13px}
-.vlink{display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;padding:12px 14px}
-.vlink::before{content:"";flex:none;width:40px;height:40px;border-radius:50%;background:var(--tomato) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/20px no-repeat}
+.vlink.txt{display:flex;gap:10px;align-items:center;padding:12px 14px}.vlink.txt figcaption{padding:0}
+.vlink.txt::before{content:"";flex:none;width:40px;height:40px;border-radius:50%;background:var(--tomato) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/20px no-repeat}
 @media(prefers-reduced-motion:reduce){.vplay::after{transition:none}}
 .warn{border-left:5px solid var(--tomato);background:light-dark(#fff1ed,#3a1a14);padding:12px 16px;border-radius:0 12px 12px 0}
 .warn b{display:block;font-family:"Zen Maru Gothic";color:light-dark(#c2381a,#ff9a80);margin-bottom:2px}
@@ -643,14 +646,14 @@ function calURL(h){const c=calInfo(h);return 'https://calendar.google.com/calend
 function calICS(h){const c=calInfo(h),x=t=>t.replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n'),now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
   const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//shumi-taizen//JA','BEGIN:VEVENT','UID:'+h.id+'-'+c.a+'@shumi-taizen.github.io','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+c.a,'DTEND;VALUE=DATE:'+c.b,'SUMMARY:'+x(c.title),'DESCRIPTION:'+x(c.body),'URL:'+linkOf(h.id),'END:VEVENT','END:VCALENDAR'].join('\r\n');
   const u=URL.createObjectURL(new Blob([t],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download=h.id+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-/* 動画（data/videos.json。無ければ出さない）。公開サイトでは押したときだけ youtube-nocookie を読み込む。artifactの中では埋め込めないのでリンクにする */
+/* 動画（data/videos.json。無ければ出さない）。埋め込み再生はせず、押すとYouTubeで開く（本人のログインのまま見られる。artifactの中ではサムネイルなし） */
 let VID={};fetch('data/videos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(v=>{VID=v||{};if(cur&&VID[cur]&&!dlg.querySelector('.vsec')){const y=dlg.scrollTop;open(cur);dlg.scrollTop=y}}).catch(()=>{});
 const EMB=(()=>{try{return window.top===window}catch(e){return false}})();
 const vOK=v=>v&&/^[\w-]{11}$/.test(v.id);
 function vidHTML(h){const L=(VID[h.id]||[]).filter(vOK).slice(0,2);if(!L.length)return '';
   return '<section class="dsec vsec"><h3>動画で見る</h3><div class="vids">'+L.map(v=>{const cap='<span class="k">'+esc(v.k||'動画')+'</span><b>'+esc(v.t||'')+'</b><small>'+esc(v.ch||'')+(v.min?'・'+esc(String(v.min))+'分':'')+(v.en?'・英語':'')+'</small>';
-   return EMB?'<figure class="vid"><div class="vbox"><img src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" alt="" loading="lazy"><button class="vplay" data-vid="'+v.id+'" aria-label="再生：'+esc(v.t||'')+'"></button></div><figcaption>'+cap+'</figcaption></figure>'
-    :'<figure class="vid"><a class="vlink" data-go="yt" href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener"><figcaption style="padding:0">'+cap+'</figcaption></a></figure>'}).join('')+
+   const u='https://www.youtube.com/watch?v='+v.id;
+   return '<figure class="vid"><a class="vlink'+(EMB?'':' txt')+'" data-go="yt" href="'+u+'" target="_blank" rel="noopener" aria-label="YouTubeで開く：'+esc(v.t||'')+'">'+(EMB?'<div class="vbox"><img src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" alt="" loading="lazy"><span class="vplay" aria-hidden="true"></span></div>':'')+'<figcaption>'+cap+'<span class="vopen">YouTubeで開く<span aria-hidden="true"> ↗</span></span></figcaption></a></figure>'}).join('')+
   '</div></section>'}
 function startHTML(h,row){const n=h.name,go=(k,u,t)=>'<a class="go" data-go="'+k+'" href="'+u+'" target="_blank" rel="noopener">'+t+'<span aria-hidden="true">↗</span></a>';
   return '<section class="dsec start"><h3>はじめの一歩</h3><ol class="steps">'+

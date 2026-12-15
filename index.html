@@ -24,11 +24,11 @@
 <meta name="theme-color" content="#2347c8">
 <meta name="google-site-verification" content="QfZTihD29VHshRbTilTzPcex8edTvSmGA6GJXm81WHs">
 <script>/* アクセス解析（GoatCounter）。公開サイトでだけ数える */if(location.hostname==='shumi-taizen.github.io'){var g=document.createElement('script');g.async=true;g.src='assets/count.js';g.setAttribute('data-goatcounter','https://shumitaizen.goatcounter.com/count');document.head.appendChild(g)}</script>
-<script>try{var t=localStorage.getItem('shumi-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>/* 初期はライト表示。ダークは切り替えたときだけ */var t='light';try{if(localStorage.getItem('shumi-theme')==='dark')t='dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1230);--ink:light-dark(#141a33,#eef1ff);--sub:light-dark(#4a5275,#b4bbdd);--blue:light-dark(#2347c8,#3a5cf0);--bluetx:light-dark(#2347c8,#9fb4ff);--sky:light-dark(#e3eaff,#18214d);--line:light-dark(#d6ddf2,#2a3566);--tomato:#ff5a36;--card:light-dark(#ffffff,#121a42)}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0c1230);--ink:light-dark(#141a33,#eef1ff);--sub:light-dark(#4a5275,#b4bbdd);--blue:light-dark(#2347c8,#3a5cf0);--bluetx:light-dark(#2347c8,#9fb4ff);--sky:light-dark(#e3eaff,#18214d);--line:light-dark(#d6ddf2,#2a3566);--tomato:#ff5a36;--card:light-dark(#ffffff,#121a42)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
@@ -425,7 +425,7 @@ dialog.drawer[open]{display:flex;animation:slidein .22s ease-out}
 /* テーマ切り替え（ほかのサイトと同じく、選んだ表示をブラウザに覚える） */
 (function(){
   const b=document.getElementById('theme'),r=document.documentElement;
-  const isDark=()=>r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDark=()=>r.dataset.theme==='dark';
   const label=()=>{const d=isDark();b.textContent=d?'ライト表示':'ダーク表示';b.setAttribute('aria-pressed',d)};
   b.addEventListener('click',()=>{const t=isDark()?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('shumi-theme',t)}catch(e){}label()});
   label();

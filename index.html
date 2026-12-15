@@ -173,7 +173,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <section class="sec" id="easy" hidden><div class="wrap">
 <div class="sh"><div><h2>今週末から始められる</h2><p class="lead">5千円以内で始められて、一人でもできる趣味です。毎日入れかわります。</p></div><div class="rnav"><button type="button" data-rail="-1" aria-label="前へ">‹</button><button type="button" data-rail="1" aria-label="次へ">›</button></div></div>
 <div class="rail" id="easyRail"></div>
-<p class="more-l"><button type="button" class="lnk" id="easyAll">条件で探すで全部見る（<span id="easyN"></span>件）</button></p>
+<p class="more-l"><button type="button" class="lnk" id="easyAll">全部見る</button></p>
 </div></section>
 
 <section class="sec" id="find"><div class="wrap">
@@ -478,7 +478,7 @@ function drawNew(){
 const easyOK=h=>h.cost_start<=1&&solo(h);
 function drawEasy(){const all=H.filter(easyOK);if(!all.length)return;const d=new Date(),seed=d.getFullYear()*1000+d.getMonth()*40+d.getDate();
   const rnd=h=>{let x=seed;for(const c of h.id)x=(x*31+c.charCodeAt(0))%2147483647;x=(x*48271)%2147483647;return x};
-  const pick=all.slice().sort((a,b)=>rnd(a)-rnd(b)).slice(0,12);$('easy').hidden=false;$('easyN').textContent=all.length;$('easyRail').innerHTML=pick.map(card).join('')}
+  const pick=all.slice().sort((a,b)=>rnd(a)-rnd(b)).slice(0,12);$('easy').hidden=false;$('easyRail').innerHTML=pick.map(card).join('')}
 $('easyAll').addEventListener('click',()=>{for(const k in st)st[k]='';$('q').value='';st.cost='1';st.people='solo';syncSeg();draw();$('find').scrollIntoView({behavior:'smooth'})});
 
 /* 条件で探す */

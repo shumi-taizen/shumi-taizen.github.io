@@ -234,14 +234,20 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <style>
 .tree{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
 .branch{border-top:6px solid var(--blue);background:var(--card);border-radius:4px 4px 18px 18px;padding:18px;box-shadow:0 1px 0 var(--line)}
-.branch h3{font-size:24px;display:flex;justify-content:space-between;align-items:baseline}
+.branch h3{font-size:24px;margin:0}
+.branch h3 button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;width:100%;box-sizing:border-box}
+.branch h3 button:hover span,.branch h3 button:focus-visible span{color:var(--bluetx);text-decoration:underline}
 .branch h3 small{font-size:14px;color:var(--sub);font-family:"Noto Sans JP"}
 .branch p{font-size:14px;color:var(--sub);margin:4px 0 12px}
-.branch ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.branch li{display:flex;justify-content:space-between;gap:8px;font-size:15px;border-bottom:1px dashed var(--line);padding-bottom:6px}
-.branch li .hs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.branch li button{white-space:nowrap;background:var(--sky);border:0;border-radius:999px;padding:4px 12px;font-size:14px;min-height:32px}
-.branch li .none{color:var(--sub);font-size:13px}
+.branch ul{list-style:none;margin:0;padding:0;display:grid}
+.branch li{border-top:1px dashed var(--line)}
+.branch li button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;padding:9px 4px;border-radius:10px}
+.branch li button:hover,.branch li button:focus-visible{background:var(--sky)}
+.branch li b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.branch li .n{font-size:13px;color:var(--sub);font-weight:700;white-space:nowrap}
+.branch li .n::after{content:" ›"}
+.branch li .eg{grid-column:1/-1;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.branch li.zero b,.branch li.zero .eg{color:var(--sub)}
 </style>
 <section class="sec" id="tree"><div class="wrap">
 <h2>分類表</h2>
@@ -476,11 +482,11 @@ function drawEasy(){const all=H.filter(easyOK);if(!all.length)return;const d=new
 $('easyAll').addEventListener('click',()=>{for(const k in st)st[k]='';$('q').value='';st.cost='1';st.people='solo';syncSeg();draw();$('find').scrollIntoView({behavior:'smooth'})});
 
 /* 条件で探す */
-const st={q:'',cat:'',cost:'',people:'',io:'',body:'',mind:''};
+const st={q:'',cat:'',sub:'',cost:'',people:'',io:'',body:'',mind:''};
 $('catChips').innerHTML=C.map(c=>'<button type="button" data-v="'+c.id+'" aria-pressed="false">'+esc(c.name)+'</button>').join('');
-const LBL={cat:v=>cat[v].name,cost:v=>['ほぼ0円','5千円まで','3万円まで'][v],people:v=>v==='solo'?'一人でできる':'誰かと一緒に',io:v=>v,body:v=>['','体はあまり使わない','ほどほどに動く','しっかり動く'][v],mind:v=>v==='1'?'気楽に楽しむ':'じっくり考える'};
+const LBL={cat:v=>cat[v].name,sub:v=>v,cost:v=>['ほぼ0円','5千円まで','3万円まで'][v],people:v=>v==='solo'?'一人でできる':'誰かと一緒に',io:v=>v,body:v=>['','体はあまり使わない','ほどほどに動く','しっかり動く'][v],mind:v=>v==='1'?'気楽に楽しむ':'じっくり考える'};
 function syncSeg(){for(const g of document.querySelectorAll('.seg[data-f]'))for(const b of g.children)b.setAttribute('aria-pressed',st[g.dataset.f]===b.dataset.v)}
-document.querySelector('.finder').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const f=b.closest('.seg').dataset.f;st[f]=st[f]===b.dataset.v?'':b.dataset.v;syncSeg();draw()});
+document.querySelector('.finder').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const f=b.closest('.seg').dataset.f;st[f]=st[f]===b.dataset.v?'':b.dataset.v;if(f==='cat')st.sub='';syncSeg();draw()});
 $('q').addEventListener('input',()=>{st.q=$('q').value.trim();draw()});
 $('active').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;st[b.dataset.k]='';if(b.dataset.k==='q')$('q').value='';syncSeg();draw()});
 $('reset').addEventListener('click',()=>{for(const k in st)st[k]='';$('q').value='';syncSeg();draw()});
@@ -494,7 +500,7 @@ const PAGE=12;let shown=PAGE,lastKey='';
 $('more').addEventListener('click',()=>{const n=shown;shown+=PAGE;draw();const c=$('grid').children[n];if(c)c.focus({preventScroll:true})});
 function draw(){
   const {q,cat:ct,cost:c,people:p,io,body:b,mind:m}=st;
-  const r=H.filter(h=>(!ct||h.cat===ct)&&(c===''||h.cost_start<=+c)&&(!p||(p==='solo'?solo(h):group(h)))&&(!io||h.inout===io||h.inout==='どちらでも')&&(!b||h.body===+b)&&(!m||(m==='1'?h.mind<=1:h.mind>=3))&&(!q||[h.name,h.orig,h.alias,h.summary,h.history,h.gear,h.sub,cat[h.cat].name].join(' ').includes(q)));
+  const r=H.filter(h=>(!ct||h.cat===ct)&&(!st.sub||h.sub===st.sub)&&(c===''||h.cost_start<=+c)&&(!p||(p==='solo'?solo(h):group(h)))&&(!io||h.inout===io||h.inout==='どちらでも')&&(!b||h.body===+b)&&(!m||(m==='1'?h.mind<=1:h.mind>=3))&&(!q||[h.name,h.orig,h.alias,h.summary,h.history,h.gear,h.sub,cat[h.cat].name].join(' ').includes(q)));
   r.sort(SORTS[sortBy]||SORTS.id);
   $('hits').textContent=r.length;
   const on=Object.keys(st).filter(k=>st[k]!=='');
@@ -560,7 +566,8 @@ $('nomap').innerHTML='世界各地で生まれた趣味：'+un.map(h=>'<button d
 $('world').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset?.open){e.preventDefault();open(e.target.dataset.open)}});
 
 /* 分類表 */
-$('treeBox').innerHTML=C.map(c=>{const hs=H.filter(h=>h.cat===c.id);return '<div class="branch"><h3>'+esc(c.name)+'<small>'+hs.length+'件</small></h3><p>'+esc(c.desc)+'</p><ul>'+c.subs.map(s=>{const x=hs.filter(h=>h.sub===s);return '<li><span>'+esc(s)+'</span><span class="hs">'+(x.length?x.map(h=>'<button data-open="'+h.id+'">'+esc(h.name)+'</button>').join(''):'<span class="none">準備中</span>')+'</span></li>'}).join('')+'</ul></div>'}).join('');
+$('treeBox').innerHTML=C.map(c=>{const hs=H.filter(h=>h.cat===c.id);return '<div class="branch"><h3><button type="button" data-tc="'+c.id+'"><span>'+esc(c.name)+'</span><small>'+hs.length+'件</small></button></h3><p>'+esc(c.desc)+'</p><ul>'+c.subs.map(s=>{const x=hs.filter(h=>h.sub===s);return '<li'+(x.length?'':' class="zero"')+'>'+(x.length?'<button type="button" data-tc="'+c.id+'" data-ts="'+esc(s)+'"><b>'+esc(s)+'</b><span class="n">'+x.length+'件</span><span class="eg">'+x.slice(-4).reverse().map(h=>esc(h.name)).join('、')+(x.length>4?' ほか':'')+'</span></button>':'<button type="button" disabled style="cursor:default"><b>'+esc(s)+'</b><span class="eg">準備中</span></button>')+'</li>'}).join('')+'</ul></div>'}).join('');
+$('treeBox').addEventListener('click',e=>{const b=e.target.closest('[data-tc]');if(!b)return;for(const k in st)st[k]='';$('q').value='';st.cat=b.dataset.tc;st.sub=b.dataset.ts||'';syncSeg();draw();$('find').scrollIntoView({behavior:'smooth'})});
 
 /* 趣味の個別ページ */
 const dlg=$('dlg');
@@ -579,7 +586,7 @@ function calICS(h){const c=calInfo(h),x=t=>t.replace(/[\\;,]/g,m=>'\\'+m).replac
 function startHTML(h,row){const n=h.name,go=(k,u,t)=>'<a class="go" data-go="'+k+'" href="'+u+'" target="_blank" rel="noopener">'+t+'<span aria-hidden="true">↗</span></a>';
   return '<section class="dsec start"><h3>はじめの一歩</h3><ol class="steps">'+
   '<li><b>まず試してみる</b><p>'+esc(h.entry)+'</p><div class="gos">'+go('class','https://www.google.com/search?q='+q(n+' 体験 教室 初心者'),'体験会・教室を探す')+go('video','https://www.youtube.com/results?search_query='+q(n+' 初心者 やり方'),'入門動画を見る')+go('map','https://www.google.com/maps/search/?api=1&query='+q(n),'近くの場所を探す')+'</div>'+
-  '<div class="plan"><label for="planD">やってみる日を決める</label><input type="date" id="planD" value="'+nextSat()+'" min="'+ymd(new Date())+'"><a class="go cal" data-cal="g" href="#" target="_blank" rel="noopener">Googleカレンダーに入れる<span aria-hidden="true">↗</span></a><button type="button" class="go cal" data-cal="ics">iPhone・Outlookなどに入れる</button></div></li>'+
+  '<div class="plan"><label for="planD">やってみる日を決める</label><input type="date" id="planD" value="'+nextSat()+'" min="'+ymd(new Date())+'"><a class="go cal" data-cal="g" href="#" target="_blank" rel="noopener">Googleカレンダーに入れる<span aria-hidden="true">↗</span></a>'+(window.top===window?'<button type="button" class="go cal" data-cal="ics">iPhone・Outlookなどに入れる</button>':'')+'</div></li>'+
   '<li><b>必要なものをそろえる</b><p>'+esc(h.gear)+'</p><p class="sm">始めるお金の目安：'+esc(CO[h.cost_start])+(h.place?'　場所：'+esc(h.place):'')+'</p></li>'+
   '<li><b>仲間を見つける</b><p>'+esc(h.community)+'</p><div class="gos">'+go('group','https://www.google.com/search?q='+q(n+' サークル 初心者 募集'),'サークル・イベントを探す')+'</div></li>'+
   '</ol>'+(h.contest&&h.contest!=='なし'?'<dl class="dl">'+row('大会・認定',h.contest)+'</dl>':'')+'</section>'}

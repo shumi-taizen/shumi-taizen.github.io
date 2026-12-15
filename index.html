@@ -186,6 +186,19 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .card .meta{display:flex;gap:6px;flex-wrap:nowrap;overflow:hidden;margin-top:auto;padding-top:10px}
 .card .meta span{white-space:nowrap}
 .card .meta span{font-size:12px;background:var(--sky);border-radius:999px;padding:2px 10px}
+/* スマホの一覧カードは横長 */
+@media(max-width:600px){
+#grid{gap:10px}
+#grid .card{flex-direction:row;border-radius:16px;min-height:112px}
+#grid .card img{width:112px;height:auto;align-self:stretch;aspect-ratio:auto;min-height:112px;flex:none}
+#grid .card .cb{padding:10px 12px;gap:2px;min-width:0}
+#grid .card h3{font-size:17px}
+#grid .card p{font-size:13px;line-height:1.55;margin:0}
+#grid .card .meta{padding-top:6px;gap:4px}
+#grid .card .meta span{font-size:11px;padding:1px 8px}
+#grid .card .on{top:6px;left:6px;right:auto;width:24px;height:24px}
+#grid .card .on svg{width:14px;height:14px}
+}
 .card .on{position:absolute;top:10px;right:10px;background:var(--tomato);color:#fff;border-radius:999px;width:30px;height:30px;display:grid;place-items:center}
 .empty{grid-column:1/-1;padding:32px;text-align:center;border:2px dashed var(--line);border-radius:18px;color:var(--sub)}
 </style>
@@ -277,6 +290,22 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .branch li .n::after{content:" ›"}
 .branch li .eg{grid-column:1/-1;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .branch li.zero b,.branch li.zero .eg{color:var(--sub)}
+.branch .chev,.branch li.all{display:none}
+@media(max-width:600px){
+.tree{gap:10px}
+.branch{padding:12px 14px;border-radius:16px}
+.branch h3{font-size:18px}
+.branch h3 img{width:44px;height:44px;border-radius:12px}
+.branch .chev{display:block;width:10px;height:10px;border-right:2.5px solid var(--sub);border-bottom:2.5px solid var(--sub);transform:rotate(45deg);margin:0 6px 4px 2px;transition:transform .15s}
+.branch.open .chev{transform:rotate(-135deg);margin-bottom:-4px}
+.branch>p,.branch>ul{display:none}
+.branch.open>p{display:block;margin:10px 0 8px}
+.branch.open>ul{display:grid}
+.branch li.all{display:block}
+.branch li.all b{color:var(--bluetx)}
+.branch h3 button:hover span,.branch h3 button:focus-visible span{color:inherit;text-decoration:none}
+}
+
 </style>
 <section class="sec" id="tree"><div class="wrap">
 <h2>分類表</h2>
@@ -287,6 +316,8 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <style>
 .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:0}
 @media(max-width:900px){.why{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.why{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 8px;scroll-padding:0 20px;scrollbar-width:none}.why::-webkit-scrollbar{display:none}.why article{flex:0 0 86%;scroll-snap-align:start;padding:18px}.why p{font-size:15px}.whyhint{font-size:13px;color:var(--sub);margin:8px 0 0}}
+.whyhint{display:none}@media(max-width:600px){.whyhint{display:block}}
 .why article{border:1px solid var(--line);border-radius:16px;padding:22px 24px}
 .why h3{font-size:19px;margin:0 0 8px}
 .why p{margin:0}
@@ -301,6 +332,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <article><h3>役割が変わっても残る</h3><p>異動や退職、引っ越し、子育ての一段落などで、暮らしの中の役割は何度も変わります。そんなときも、趣味の中の自分はそのまま続きます。仕事や家庭のほかに自分を支える場所がある人ほど、一つがうまくいかないときに落ち込みにくいという研究もあります。</p><p class="wsrc">出典：<a href="https://en.wikipedia.org/wiki/Self-complexity" target="_blank" rel="noopener">Linville（1987）</a></p></article>
 <article><h3>年を重ねてからも違いが出る</h3><p>16か国で65歳以上の9万人あまりを数年追った研究では、趣味のある人ほど抑うつが少なく、生活への満足度が高い傾向がありました。日本の高齢者約5万人を6年追った研究でも、趣味の数が多い人ほど認知症になりにくい傾向が見られています。</p><p class="wsrc">出典：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10504079/" target="_blank" rel="noopener">Mak ほか（2023）</a>、<a href="https://www.jstage.jst.go.jp/article/jph/67/11/67_19-046/_article/-char/ja/" target="_blank" rel="noopener">Ling ほか（2020）</a></p></article>
 </div>
+<p class="whyhint">横にめくると、ほかの2つも読めます。</p>
 </div></section>
 
 <style>
@@ -394,6 +426,7 @@ dialog::backdrop{background:rgba(10,16,50,.55)}
 .dbody{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:32px;padding:28px}
 @media(max-width:760px){.dbody{grid-template-columns:minmax(0,1fr);gap:28px;padding:20px}.glance{order:-1}}
 .dmain{display:grid;gap:32px;align-content:start}
+@media(max-width:600px){.dmain{gap:16px}.dbody{gap:16px}.dfoot details.fold{margin-top:0}}
 .dsec h3{font-size:21px;color:var(--bluetx);margin:0 0 12px;display:flex;gap:10px;align-items:center}
 .dsec h3::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--tomato);flex:none}
 .dsec p{margin:0}
@@ -438,6 +471,15 @@ button.go{cursor:pointer;font-family:inherit}
 .vlink.txt{display:flex;gap:10px;align-items:center;padding:12px 14px}.vlink.txt figcaption{padding:0}
 .vlink.txt::before{content:"";flex:none;width:40px;height:40px;border-radius:50%;background:var(--tomato) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/20px no-repeat}
 @media(prefers-reduced-motion:reduce){.vplay::after{transition:none}}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary h3{margin:0!important;flex:1}
+details.fold>summary::after{content:"";width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);margin:0 6px 4px;opacity:.7;transition:transform .15s}
+details.fold[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+details.fold[open]>summary{margin-bottom:12px}
+.dmain>details.fold,.dfoot>details.fold{border-bottom:1px solid var(--line);padding-bottom:14px}
+.glance.fold{position:static}
+.foot details.fold>summary{color:#fff}
 .warn{border-left:5px solid var(--tomato);background:light-dark(#fff1ed,#3a1a14);padding:12px 16px;border-radius:0 12px 12px 0}
 .warn b{display:block;font-family:"Zen Maru Gothic";color:light-dark(#c2381a,#ff9a80);margin-bottom:2px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
@@ -540,7 +582,7 @@ function drawSaved(){
 }
 $('navSaved').addEventListener('click',()=>{drawSaved();svd.showModal()});
 $('btSaved').addEventListener('click',()=>{drawSaved();svd.showModal()});
-$('btab').querySelector('[data-bt="pick"]').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+$('btab').querySelector('[data-bt="pick"]').addEventListener('click',e=>{e.preventDefault();const pc=$('pickCard'),ph=pc.offsetHeight,room=innerHeight-60-64;scrollTo({top:Math.max(0,pc.getBoundingClientRect().top+scrollY-60-Math.max(8,(room-ph)/2)),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 (()=>{const ids=['pick','new','easy','find','map','tree','why'],tabs=[...document.querySelectorAll('#btab [data-bt]')];let raf=0;
 const upd=()=>{raf=0;const y=innerHeight*.35;let cur='pick';for(const id of ids){const el=document.getElementById(id);if(el&&!el.hidden&&el.getBoundingClientRect().top<=y)cur=id}
 tabs.forEach(t=>{const on=t.dataset.bt===cur;t.classList.toggle('on',on);on?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current')})};
@@ -598,6 +640,11 @@ function syncSeg(){for(const g of document.querySelectorAll('.seg[data-f]'))for(
 document.querySelector('.finder').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const f=b.closest('.seg').dataset.f;st[f]=st[f]===b.dataset.v?'':b.dataset.v;if(f==='cat')st.sub='';syncSeg();draw()});
 $('q').addEventListener('input',()=>{st.q=$('q').value.trim();draw()});
 
+
+/* スマホでは見出しを押して開く形にする */
+const isSP=()=>matchMedia('(max-width:600px)').matches;
+function fold(el,open){if(!el||el.tagName==='DETAILS')return;const h=el.querySelector('h3');if(!h)return;const d=document.createElement('details');d.className=el.className+' fold';if(el.id)d.id=el.id;for(const a of el.attributes)if(a.name.startsWith('aria-'))d.setAttribute(a.name,a.value);const sm=document.createElement('summary');h.replaceWith(sm);sm.append(h);d.append(sm,...el.childNodes);if(open)d.open=true;el.replaceWith(d);return d}
+if(isSP())fold(document.querySelector('.foot .cols>div'));
 const fin=$('finder');
 function fOpen(){fin.classList.add('open');document.documentElement.style.overflow='hidden';$('fX').focus()}
 function fClose(go){if(!fin.classList.contains('open'))return;fin.classList.remove('open');document.documentElement.style.overflow='';if(go){const y=$('find').querySelector('.bar').getBoundingClientRect().top+scrollY-80;scrollTo({top:y})}else $('fOpen').focus({preventScroll:true})}
@@ -613,7 +660,7 @@ const SORTS={id:(a,b)=>num(a)-num(b),new:(a,b)=>num(b)-num(a),easy:(a,b)=>a.cost
 function syncSort(){for(const b of $('sortSeg').children)b.setAttribute('aria-pressed',b.dataset.s===sortBy)}
 $('sortSeg').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;sortBy=b.dataset.s;try{localStorage.setItem('shumi-sort',sortBy)}catch(e){}syncSort();draw()});
 syncSort();
-const PAGE=12;let shown=PAGE,lastKey='';
+const PAGE=8;let shown=PAGE,lastKey='';
 $('more').addEventListener('click',()=>{const n=shown;shown+=PAGE;draw();const c=$('grid').children[n];if(c)c.focus({preventScroll:true})});
 function draw(){
   const {q,cat:ct,cost:c,people:p,io,body:b,mind:m}=st;
@@ -689,8 +736,8 @@ $('nomap').innerHTML='世界各地で生まれた趣味：'+un.map(h=>'<button d
 $('world').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset?.open){e.preventDefault();open(e.target.dataset.open)}});
 
 /* 分類表 */
-$('treeBox').innerHTML=C.map(c=>{const hs=H.filter(h=>h.cat===c.id);return '<div class="branch"><h3><button type="button" data-tc="'+c.id+'">'+(hs[0]?img(hs[0],'',52).replace(' loading="lazy"',''):'')+'<span>'+esc(c.name)+'</span><small>'+hs.length+'件</small></button></h3><p>'+esc(c.desc)+'</p><ul>'+c.subs.map(s=>{const x=hs.filter(h=>h.sub===s);return '<li'+(x.length?'':' class="zero"')+'>'+(x.length?'<button type="button" data-tc="'+c.id+'" data-ts="'+esc(s)+'"><b>'+esc(s)+'</b><span class="n">'+x.length+'件</span><span class="eg">'+x.slice(-4).reverse().map(h=>esc(h.name)).join('、')+(x.length>4?' ほか':'')+'</span></button>':'<button type="button" disabled style="cursor:default"><b>'+esc(s)+'</b><span class="eg">準備中</span></button>')+'</li>'}).join('')+'</ul></div>'}).join('');
-$('treeBox').addEventListener('click',e=>{const b=e.target.closest('[data-tc]');if(!b)return;for(const k in st)st[k]='';$('q').value='';st.cat=b.dataset.tc;st.sub=b.dataset.ts||'';syncSeg();draw();$('find').scrollIntoView({behavior:'smooth'})});
+$('treeBox').innerHTML=C.map(c=>{const hs=H.filter(h=>h.cat===c.id);return '<div class="branch"><h3><button type="button" data-tc="'+c.id+'">'+(hs[0]?img(hs[0],'',52).replace(' loading="lazy"',''):'')+'<span>'+esc(c.name)+'</span><small>'+hs.length+'件</small><i class="chev" aria-hidden="true"></i></button></h3><p>'+esc(c.desc)+'</p><ul><li class="all"><button type="button" data-tc="'+c.id+'"><b>'+esc(c.name)+'をすべて見る</b><span class="n">'+hs.length+'件</span></button></li>'+c.subs.map(s=>{const x=hs.filter(h=>h.sub===s);return '<li'+(x.length?'':' class="zero"')+'>'+(x.length?'<button type="button" data-tc="'+c.id+'" data-ts="'+esc(s)+'"><b>'+esc(s)+'</b><span class="n">'+x.length+'件</span><span class="eg">'+x.slice(-4).reverse().map(h=>esc(h.name)).join('、')+(x.length>4?' ほか':'')+'</span></button>':'<button type="button" disabled style="cursor:default"><b>'+esc(s)+'</b><span class="eg">準備中</span></button>')+'</li>'}).join('')+'</ul></div>'}).join('');
+$('treeBox').addEventListener('click',e=>{const b=e.target.closest('[data-tc]');if(!b)return;if(matchMedia('(max-width:600px)').matches&&b.closest('h3')){const br=b.closest('.branch'),o=br.classList.toggle('open');b.setAttribute('aria-expanded',o);return}for(const k in st)st[k]='';$('q').value='';st.cat=b.dataset.tc;st.sub=b.dataset.ts||'';syncSeg();draw();$('find').scrollIntoView({behavior:'smooth'})});
 
 /* 趣味の個別ページ */
 const dlg=$('dlg');
@@ -756,6 +803,7 @@ function open(id){
    (sim.length||com.length?'<section class="dsec"><h3>あわせて見たい趣味</h3>'+(sim.length?'<p class="rel-h">似ている趣味</p><div class="rel">'+sim.map(mini).join('')+'</div>':'')+(com.length?'<p class="rel-h">組み合わせると楽しい趣味</p><div class="rel">'+com.map(mini).join('')+'</div>':'')+'</section>':'')+
    '<details class="srcs"><summary>出典（'+h.sources.length+'件）</summary>'+(h.sources.length?'<ol class="src">'+h.sources.map(u=>{let t=u;try{t=decodeURI(u)}catch(e){}return '<li><small>'+esc(host(u))+'</small><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a></li>'}).join('')+'</ol>':'<p style="font-size:14px;color:var(--sub);margin:8px 0 0">出典を確認中です。</p>')+'</details>'+
   '</div>';
+  if(isSP()){for(const el of dlg.querySelectorAll('.dmain>.dsec:not(.start),.glance,.dfoot>.dsec'))fold(el)}
   if(!dlg.open)dlg.showModal();
   dlg.scrollTop=0;
   document.title=h.name+'｜趣味大全';

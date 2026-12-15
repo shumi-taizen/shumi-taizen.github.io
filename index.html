@@ -117,6 +117,8 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .lead{color:var(--sub);margin:0}
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,240px);gap:16px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x proximity}
 .rail .card{scroll-snap-align:start}
+.more-l{margin:4px 0 0}
+.lnk{background:none;border:0;padding:6px 0;color:var(--bluetx);font-weight:700;text-decoration:underline;cursor:pointer;font-size:15px;min-height:36px}
 .rnav{display:flex;gap:8px}
 .rnav button{width:44px;height:44px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-size:20px;line-height:1}
 .rnav button:hover{border-color:var(--blue)}
@@ -137,6 +139,13 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.finder{padding:16px;border-radius:18px;gap:14px}.frow{grid-template-columns:minmax(0,1fr);gap:6px}.fl{padding-top:0;font-size:13px}.seg button{font-size:14px;padding:6px 12px}.seg[data-f=cat]{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px;scrollbar-width:none}.qbox input{font-size:16px}}
 .bar{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:20px 0 16px;min-height:44px}
+.sort{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sort .sl{font-size:13px;color:var(--sub);font-weight:700}
+@media(max-width:600px){.sort{margin-left:0;width:100%}}
+.moreBox{text-align:center;margin:24px 0 0}
+.moreBtn{font:inherit;font-weight:700;font-size:16px;color:var(--bluetx);background:var(--card);border:2px solid var(--line);border-radius:999px;padding:12px 28px;cursor:pointer;min-height:48px}
+.moreBtn:hover{border-color:var(--blue)}
+.moreBtn[hidden]{display:none}
 .bar .hits b{font-family:"Zen Maru Gothic";font-size:26px;margin-right:2px}
 .active{display:flex;flex-wrap:wrap;gap:6px}
 .active button{border:0;background:var(--sky);color:var(--bluetx);border-radius:999px;padding:4px 10px 4px 12px;font-size:13px;font-weight:700;min-height:32px}
@@ -161,6 +170,12 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <div class="rail" id="newRail"></div>
 </div></section>
 
+<section class="sec" id="easy" hidden><div class="wrap">
+<div class="sh"><div><h2>今週末から始められる</h2><p class="lead">5千円以内で始められて、一人でもできる趣味です。毎日入れかわります。</p></div><div class="rnav"><button type="button" data-rail="-1" aria-label="前へ">‹</button><button type="button" data-rail="1" aria-label="次へ">›</button></div></div>
+<div class="rail" id="easyRail"></div>
+<p class="more-l"><button type="button" class="lnk" id="easyAll">条件で探すで全部見る（<span id="easyN"></span>件）</button></p>
+</div></section>
+
 <section class="sec" id="find"><div class="wrap">
 <div class="sh"><div><h2>条件で探す</h2><p class="lead">ことばや分類、お金・人数・体の使い方で絞り込めます。もう一度押すと外れます。</p></div></div>
 <div class="finder">
@@ -174,8 +189,8 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <div class="frow"><span class="fl" id="l-mind">頭の使い方</span><div class="seg" data-f="mind" role="group" aria-labelledby="l-mind"><button type="button" data-v="1" aria-pressed="false">気楽に楽しむ</button><button type="button" data-v="3" aria-pressed="false">じっくり考える</button></div></div>
 </div>
 </div>
-<div class="bar" aria-live="polite"><span class="hits"><b id="hits">…</b>件</span><span class="active" id="active"></span><button class="link" id="reset" type="button" hidden>条件をすべて外す</button></div>
-<div class="grid" id="grid"></div>
+<div class="bar" aria-live="polite"><span class="hits"><b id="hits">…</b>件</span><span class="active" id="active"></span><button class="link" id="reset" type="button" hidden>条件をすべて外す</button><span class="sort" role="group" aria-label="並び順"><span class="sl">並び順</span><span class="seg" id="sortSeg"><button type="button" data-s="id" aria-pressed="true">収録順</button><button type="button" data-s="new" aria-pressed="false">新着順</button><button type="button" data-s="easy" aria-pressed="false">始めやすい順</button><button type="button" data-s="cat" aria-pressed="false">分類順</button></span></span></div>
+<div class="grid" id="grid"></div><p class="moreBox"><button type="button" class="moreBtn" id="more" hidden></button></p>
 </div></section>
 
 <style>
@@ -304,6 +319,22 @@ dialog::backdrop{background:rgba(10,16,50,.55)}
 .ladder li:last-child::before{background:var(--blue);color:#fff}
 .ladder li:not(:last-child)::after{content:"";position:absolute;left:15px;top:32px;bottom:2px;width:2px;background:var(--line)}
 .ladder li:last-child{padding-bottom:0}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:st}
+.steps li{counter-increment:st;background:var(--sky);border-radius:16px;padding:14px 16px 14px 56px;position:relative}
+.steps li::before{content:counter(st);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center}
+.steps b{display:block;font-family:"Zen Maru Gothic";font-size:17px;margin:2px 0 4px}
+.steps p{margin:0}
+.steps .sm{font-size:14px;color:var(--sub);margin-top:6px}
+.gos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.go{display:inline-flex;align-items:center;gap:4px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;color:var(--bluetx);text-decoration:none;min-height:36px}
+.go:hover{border-color:var(--blue)}
+.go span{font-size:12px}
+.start .dl{margin-top:12px}
+.plan{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed light-dark(#b9c6f5,#34407a)}
+.plan label{font-weight:700;font-size:14px;width:100%}
+.plan input{font:inherit;font-size:15px;border:2px solid var(--line);border-radius:10px;padding:5px 10px;background:var(--card);color:var(--ink);min-height:36px}
+button.go{cursor:pointer;font-family:inherit}
+
 .warn{border-left:5px solid var(--tomato);background:light-dark(#fff1ed,#3a1a14);padding:12px 16px;border-radius:0 12px 12px 0}
 .warn b{display:block;font-family:"Zen Maru Gothic";color:light-dark(#c2381a,#ff9a80);margin-bottom:2px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
@@ -427,7 +458,7 @@ $('rollTop').addEventListener('click',roll);
 $('pickCard').addEventListener('click',e=>{if(e.target.id==='rollAgain')roll()});
 
 /* 新しく加わった趣味 */
-function card(h){return '<button class="card" data-open="'+h.id+'">'+img(h,'',240).replace('height="240"','height="180"')+(isSaved(h.id)?'<span class="on" aria-label="気になるに入れた趣味">'+HEART+'</span>':'')+'<span class="cb"><span class="c">'+esc(cat[h.cat].name)+'・'+esc(h.sub)+'</span><h3>'+esc(h.name)+'</h3><p>'+esc(h.summary)+'</p><span class="meta"><span>'+esc(CO[h.cost_start])+'</span><span>'+esc(h.people)+'</span><span>'+esc(h.inout)+'</span></span></span></button>'}
+function card(h){return '<button class="card" data-open="'+h.id+'">'+img(h,'',240).replace('height="240"','height="180"')+(isSaved(h.id)?'<span class="on" aria-label="気になるに入れた趣味">'+HEART+'</span>':'')+'<span class="cb"><span class="c">'+esc(cat[h.cat].name)+'・'+esc(h.sub)+'</span><h3>'+esc(h.name)+'</h3><p>'+esc(h.summary)+'</p><span class="meta"><span>'+esc(CO[h.cost_start])+'</span><span>'+esc(h.people.replace(/（.*$/,''))+'</span><span>'+esc(h.inout)+'</span></span></span></button>'}
 const NB=D.lastBatch.map(h=>byId[h.id]).filter(Boolean);
 function drawNew(){
   if(!NB.length)return;
@@ -436,6 +467,13 @@ function drawNew(){
   $('newLead').textContent=(m?(+m[2])+'月'+(+m[3])+'日に':'最近')+NB.length+'件を追加しました。';
   $('newRail').innerHTML=NB.map(card).join('');
 }
+
+/* 今週末から始められる：5千円以内・一人でもできる。日付で並びを変える */
+const easyOK=h=>h.cost_start<=1&&solo(h);
+function drawEasy(){const all=H.filter(easyOK);if(!all.length)return;const d=new Date(),seed=d.getFullYear()*1000+d.getMonth()*40+d.getDate();
+  const rnd=h=>{let x=seed;for(const c of h.id)x=(x*31+c.charCodeAt(0))%2147483647;x=(x*48271)%2147483647;return x};
+  const pick=all.slice().sort((a,b)=>rnd(a)-rnd(b)).slice(0,12);$('easy').hidden=false;$('easyN').textContent=all.length;$('easyRail').innerHTML=pick.map(card).join('')}
+$('easyAll').addEventListener('click',()=>{for(const k in st)st[k]='';$('q').value='';st.cost='1';st.people='solo';syncSeg();draw();$('find').scrollIntoView({behavior:'smooth'})});
 
 /* 条件で探す */
 const st={q:'',cat:'',cost:'',people:'',io:'',body:'',mind:''};
@@ -446,17 +484,29 @@ document.querySelector('.finder').addEventListener('click',e=>{const b=e.target.
 $('q').addEventListener('input',()=>{st.q=$('q').value.trim();draw()});
 $('active').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;st[b.dataset.k]='';if(b.dataset.k==='q')$('q').value='';syncSeg();draw()});
 $('reset').addEventListener('click',()=>{for(const k in st)st[k]='';$('q').value='';syncSeg();draw()});
+let sortBy='id';try{sortBy=localStorage.getItem('shumi-sort')||'id'}catch(e){}
+const catIx=Object.fromEntries(C.map((c,i)=>[c.id,i])),num=h=>+h.id.slice(1);
+const SORTS={id:(a,b)=>num(a)-num(b),new:(a,b)=>num(b)-num(a),easy:(a,b)=>a.cost_start-b.cost_start||(solo(b)-solo(a))||a.body-b.body||num(a)-num(b),cat:(a,b)=>catIx[a.cat]-catIx[b.cat]||a.sub.localeCompare(b.sub,'ja')||num(a)-num(b)};
+function syncSort(){for(const b of $('sortSeg').children)b.setAttribute('aria-pressed',b.dataset.s===sortBy)}
+$('sortSeg').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;sortBy=b.dataset.s;try{localStorage.setItem('shumi-sort',sortBy)}catch(e){}syncSort();draw()});
+syncSort();
+const PAGE=12;let shown=PAGE,lastKey='';
+$('more').addEventListener('click',()=>{const n=shown;shown+=PAGE;draw();const c=$('grid').children[n];if(c)c.focus({preventScroll:true})});
 function draw(){
   const {q,cat:ct,cost:c,people:p,io,body:b,mind:m}=st;
   const r=H.filter(h=>(!ct||h.cat===ct)&&(c===''||h.cost_start<=+c)&&(!p||(p==='solo'?solo(h):group(h)))&&(!io||h.inout===io||h.inout==='どちらでも')&&(!b||h.body===+b)&&(!m||(m==='1'?h.mind<=1:h.mind>=3))&&(!q||[h.name,h.orig,h.alias,h.summary,h.history,h.gear,h.sub,cat[h.cat].name].join(' ').includes(q)));
+  r.sort(SORTS[sortBy]||SORTS.id);
   $('hits').textContent=r.length;
   const on=Object.keys(st).filter(k=>st[k]!=='');
   $('active').innerHTML=on.map(k=>'<button type="button" data-k="'+k+'" aria-label="条件「'+esc(k==='q'?st.q:LBL[k](st[k]))+'」を外す">'+esc(k==='q'?'「'+st.q+'」':LBL[k](st[k]))+'</button>').join('');
   $('reset').hidden=!on.length;
-  $('grid').innerHTML=r.length?r.map(card).join(''):'<div class="empty">この条件に合う趣味は、まだ収録されていません。条件を一つ外してみてください。</div>';
+  const key=JSON.stringify(st)+sortBy;if(key!==lastKey){lastKey=key;shown=PAGE}
+  $('more').hidden=r.length<=shown;$('more').textContent='もっと見る（残り'+(r.length-shown)+'件）';
+  $('grid').innerHTML=r.length?r.slice(0,shown).map(card).join(''):'<div class="empty">この条件に合う趣味は、まだ収録されていません。条件を一つ外してみてください。</div>';
   if(NB.length)$('newRail').innerHTML=NB.map(card).join('');
+  drawEasy();
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-rail]');if(b){const r=$('newRail');r.scrollBy({left:+b.dataset.rail*r.clientWidth*.8,behavior:'smooth'})}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rail]');if(b){const r=b.closest('.wrap').querySelector('.rail');r.scrollBy({left:+b.dataset.rail*r.clientWidth*.8,behavior:'smooth'})}});
 
 /* 地図 */
 const X=lon=>(lon+180)/360*1000, Y=lat=>(90-lat)/180*500;
@@ -517,6 +567,22 @@ const dlg=$('dlg');
 const SITE='https://shumi-taizen.github.io/';
 const linkOf=id=>SITE+'h/'+id+'/'; /* 趣味ごとの共有ページ（共有画像つき）。開くとトップの #H001 へ移る */
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+const q=t=>encodeURIComponent(t);
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function nextSat(){const d=new Date();d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));return ymd(d)}
+function calInfo(h){const v=($('planD')&&$('planD').value)||nextSat(),a=v.replace(/-/g,''),e=new Date(v+'T00:00:00');e.setDate(e.getDate()+1);const b=ymd(e).replace(/-/g,'');
+  return {a,b,title:h.name+'をやってみる',body:h.entry+'\n\n'+linkOf(h.id)}}
+function calURL(h){const c=calInfo(h);return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+q(c.title)+'&dates='+c.a+'/'+c.b+'&details='+q(c.body)}
+function calICS(h){const c=calInfo(h),x=t=>t.replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n'),now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//shumi-taizen//JA','BEGIN:VEVENT','UID:'+h.id+'-'+c.a+'@shumi-taizen.github.io','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+c.a,'DTEND;VALUE=DATE:'+c.b,'SUMMARY:'+x(c.title),'DESCRIPTION:'+x(c.body),'URL:'+linkOf(h.id),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const u=URL.createObjectURL(new Blob([t],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download=h.id+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function startHTML(h,row){const n=h.name,go=(k,u,t)=>'<a class="go" data-go="'+k+'" href="'+u+'" target="_blank" rel="noopener">'+t+'<span aria-hidden="true">↗</span></a>';
+  return '<section class="dsec start"><h3>はじめの一歩</h3><ol class="steps">'+
+  '<li><b>まず試してみる</b><p>'+esc(h.entry)+'</p><div class="gos">'+go('class','https://www.google.com/search?q='+q(n+' 体験 教室 初心者'),'体験会・教室を探す')+go('video','https://www.youtube.com/results?search_query='+q(n+' 初心者 やり方'),'入門動画を見る')+go('map','https://www.google.com/maps/search/?api=1&query='+q(n),'近くの場所を探す')+'</div>'+
+  '<div class="plan"><label for="planD">やってみる日を決める</label><input type="date" id="planD" value="'+nextSat()+'" min="'+ymd(new Date())+'"><a class="go cal" data-cal="g" href="#" target="_blank" rel="noopener">Googleカレンダーに入れる<span aria-hidden="true">↗</span></a><button type="button" class="go cal" data-cal="ics">iPhone・Outlookなどに入れる</button></div></li>'+
+  '<li><b>必要なものをそろえる</b><p>'+esc(h.gear)+'</p><p class="sm">始めるお金の目安：'+esc(CO[h.cost_start])+(h.place?'　場所：'+esc(h.place):'')+'</p></li>'+
+  '<li><b>仲間を見つける</b><p>'+esc(h.community)+'</p><div class="gos">'+go('group','https://www.google.com/search?q='+q(n+' サークル 初心者 募集'),'サークル・イベントを探す')+'</div></li>'+
+  '</ol>'+(h.contest&&h.contest!=='なし'?'<dl class="dl">'+row('大会・認定',h.contest)+'</dl>':'')+'</section>'}
 const baseTitle=document.title;
 let cur='';
 function open(id){
@@ -537,7 +603,7 @@ function open(id){
    (navigator.share?'<button class="act" data-share>共有する</button>':'<button class="act" data-copy>リンクをコピー</button>')+
    '<span class="pn"><button class="act" data-open="'+prev.id+'" aria-label="前の趣味：'+esc(prev.name)+'">‹ <span class="lbl">前へ</span></button><button class="act" data-open="'+next.id+'" aria-label="次の趣味：'+esc(next.name)+'"><span class="lbl">次へ</span> ›</button></span></div>'+
   '<div class="dbody"><div class="dmain">'+
-   '<section class="dsec"><h3>始めてみる</h3><p>'+esc(h.entry)+'</p><dl class="dl">'+row('道具',h.gear)+row('場所',h.place)+row('仲間の見つけ方',h.community)+row('大会・認定',h.contest)+'</dl></section>'+
+   startHTML(h,row)+
    '<section class="dsec"><h3>上達の道のり</h3><ol class="ladder">'+h.levels.split(/\s*→\s*/).map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></section>'+
    (h.caution?'<div class="warn"><b>気をつけること</b>'+esc(h.caution)+'</div>':'')+
    '<section class="dsec"><h3>生まれと歴史</h3><div class="pills"><span><small>発祥</small>'+esc(h.origin)+'</span><span><small>時期</small>'+esc(h.era)+'</span></div><p>'+esc(h.history)+'</p><dl class="dl">'+row('盛んな国・地域',h.popular)+row('広がり',SC[h.scale])+'</dl></section>'+
@@ -561,6 +627,8 @@ dlg.addEventListener('close',()=>{cur='';document.title=baseTitle;if(/^#H\d+$/.t
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))return close();
   const h=byId[cur];if(!h)return;
   if(e.target.closest('[data-copy]')){const u=linkOf(h.id);gc('copy/'+h.id,'リンクをコピー：'+h.name,true);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('リンクをコピーしました'),()=>prompt('このリンクをコピーしてください',u))}
+  {const a=e.target.closest('[data-go]');if(a)gc('start/'+a.dataset.go+'/'+h.id,'はじめの一歩：'+h.name,true)}
+  {const c=e.target.closest('[data-cal]');if(c){gc('start/cal-'+c.dataset.cal+'/'+h.id,'予定に入れる：'+h.name,true);if(c.dataset.cal==='g')c.href=calURL(h);else{e.preventDefault();calICS(h);toast('予定のファイルを保存しました。開くとカレンダーに入ります')}}}
   if(e.target.closest('[data-share]'))gc('share/'+h.id,'共有：'+h.name,true),navigator.share({title:h.name+'｜趣味大全',text:h.summary,url:linkOf(h.id)}).catch(()=>{});
 });
 dlg.addEventListener('keydown',e=>{if(!cur||e.target.closest('input,select'))return;const i=H.indexOf(byId[cur]);if(e.key==='ArrowRight')open(H[(i+1)%H.length].id);if(e.key==='ArrowLeft')open(H[(i-1+H.length)%H.length].id)});

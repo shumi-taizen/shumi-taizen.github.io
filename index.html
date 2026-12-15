@@ -325,7 +325,7 @@ dialog::backdrop{background:rgba(10,16,50,.55)}
 .dh .o{font-size:14px;opacity:.88}
 .dh .lede{grid-column:1/-1;margin:0;font-size:17px;line-height:1.8;background:rgba(255,255,255,.1);border-radius:14px;padding:14px 18px}
 .x{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:999px;width:44px;height:44px;font-size:22px;line-height:1}
-.flag{display:inline-block;background:#ffe9a8;color:#5a4300;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.flag{border:0;cursor:pointer;font-family:inherit;display:inline-block;background:#ffe9a8;color:#5a4300;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
 @media(max-width:600px){.dh{grid-template-columns:88px minmax(0,1fr);gap:16px;padding:20px 64px 20px 20px}.dh .ph{width:88px;height:88px;border-radius:14px}.dh .lede{font-size:16px;padding:12px 14px}.x{top:12px;right:12px}}
 /* 詳細の表紙：挿絵の背景（#e3eaff）と同じ色で、大きな挿絵を溶け込ませる。ダーク表示でも表紙は明るいまま */
 .dh.cover{background:#e3eaff;color:#141a33;grid-template-columns:minmax(0,1fr) min(400px,42%);grid-template-rows:1fr auto auto;padding:0;gap:0;align-items:stretch;min-height:400px}
@@ -492,7 +492,7 @@ function syncSaved(){
   draw();
 }
 const gc=(path,title,event)=>{try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path,title,event:!!event})}catch(e){}};
-let tt;function toast(s){const t=$('toast');t.textContent=s;clearTimeout(tt);try{t.hidePopover()}catch(e){}try{t.showPopover()}catch(e){}tt=setTimeout(()=>{try{t.hidePopover()}catch(e){}},1800)}
+let tt;function toast(s){const t=$('toast');t.textContent=s;clearTimeout(tt);try{t.hidePopover()}catch(e){}try{t.showPopover()}catch(e){}tt=setTimeout(()=>{try{t.hidePopover()}catch(e){}},Math.max(1800,s.length*90))}
 
 /* ランダムの1件 */
 let last='';
@@ -649,7 +649,7 @@ function open(id){
   const g=(k,v)=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>';
   dlg.innerHTML=
   '<header class="dh cover">'+img(h,'ph',400).replace('alt=""','alt="'+esc(h.name)+'のイラスト"').replace(' loading="lazy"','')+
-   '<div class="info"><div class="c"><span>'+esc(cat[h.cat].name)+'</span><span>'+esc(h.sub)+'</span>'+(h.sources.length<2?'<span class="flag">要確認</span>':'')+'</div>'+
+   '<div class="info"><div class="c"><span>'+esc(cat[h.cat].name)+'</span><span>'+esc(h.sub)+'</span>'+(h.sources.length<2?'<button type="button" class="flag" data-flag title="確かめた出典がまだ2つそろっていません">出典を確認中 ?</button>':'')+'</div>'+
    '<h2 id="dTitle">'+esc(h.name)+'</h2><div class="o">'+esc(h.orig)+(h.alias?'　別名：'+esc(h.alias):'')+'</div></div>'+
    '<p class="lede">'+esc(h.summary)+'</p>'+
    '<div class="facts2">'+[['始めるお金',CO[h.cost_start]],['人数',short(h.people)],['場所',h.inout],['1回',short(h.time).split('。')[0].replace(/^1回/,'')]].filter(x=>x[1]).map(x=>'<span><small>'+x[0]+'</small>'+esc(x[1])+'</span>').join('')+'</div>'+
@@ -685,6 +685,7 @@ dlg.addEventListener('cancel',e=>{e.preventDefault();close()});
 dlg.addEventListener('scroll',()=>{const a=dlg.querySelector('.dact'),hd=dlg.querySelector('.dh');if(a&&hd)a.classList.toggle('stuck',dlg.scrollTop>hd.offsetHeight-8)},{passive:true});
 dlg.addEventListener('close',()=>{cur='';document.title=baseTitle;if(/^#H\d+$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)});
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))return close();
+  if(e.target.closest('[data-flag]'))return toast('この趣味は、確かめた出典がまだ2つそろっていません。出典がそろうと、この印は外れます。');
   const h=byId[cur];if(!h)return;
   if(e.target.closest('[data-copy]')){const u=linkOf(h.id);gc('copy/'+h.id,'リンクをコピー：'+h.name,true);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('リンクをコピーしました'),()=>prompt('このリンクをコピーしてください',u))}
   {const a=e.target.closest('[data-go]');if(a)gc('start/'+a.dataset.go+'/'+h.id,'はじめの一歩：'+h.name,true)}

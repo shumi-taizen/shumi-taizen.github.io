@@ -383,6 +383,19 @@ dialog::backdrop{background:rgba(10,16,50,.55)}
 .plan input{font:inherit;font-size:15px;border:2px solid var(--line);border-radius:10px;padding:5px 10px;background:var(--card);color:var(--ink);min-height:36px}
 button.go{cursor:pointer;font-family:inherit}
 
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.vid{margin:0;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.vbox{position:relative;aspect-ratio:16/9;background:#0c1230}
+.vbox iframe,.vbox img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.vplay{all:unset;position:absolute;inset:0;cursor:pointer;display:grid;place-items:center}
+.vplay::after{content:"";width:64px;height:64px;border-radius:50%;background:var(--tomato) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/30px no-repeat;box-shadow:0 4px 14px #0005;transition:transform .15s}
+.vplay:hover::after,.vplay:focus-visible::after{transform:scale(1.08)}.vplay:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.vid figcaption{padding:10px 14px 12px;font-size:14px;line-height:1.45}
+.vid figcaption .k{display:inline-block;background:var(--sky);color:var(--bluetx);font-weight:700;font-size:13px;border-radius:999px;padding:1px 10px;margin-bottom:4px}
+.vid figcaption b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.vid figcaption small{color:var(--sub);font-size:13px}
+.vlink{display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;padding:12px 14px}
+.vlink::before{content:"";flex:none;width:40px;height:40px;border-radius:50%;background:var(--tomato) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/20px no-repeat}
+@media(prefers-reduced-motion:reduce){.vplay::after{transition:none}}
 .warn{border-left:5px solid var(--tomato);background:light-dark(#fff1ed,#3a1a14);padding:12px 16px;border-radius:0 12px 12px 0}
 .warn b{display:block;font-family:"Zen Maru Gothic";color:light-dark(#c2381a,#ff9a80);margin-bottom:2px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
@@ -630,9 +643,18 @@ function calURL(h){const c=calInfo(h);return 'https://calendar.google.com/calend
 function calICS(h){const c=calInfo(h),x=t=>t.replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n'),now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
   const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//shumi-taizen//JA','BEGIN:VEVENT','UID:'+h.id+'-'+c.a+'@shumi-taizen.github.io','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+c.a,'DTEND;VALUE=DATE:'+c.b,'SUMMARY:'+x(c.title),'DESCRIPTION:'+x(c.body),'URL:'+linkOf(h.id),'END:VEVENT','END:VCALENDAR'].join('\r\n');
   const u=URL.createObjectURL(new Blob([t],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download=h.id+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+/* 動画（data/videos.json。無ければ出さない）。公開サイトでは押したときだけ youtube-nocookie を読み込む。artifactの中では埋め込めないのでリンクにする */
+let VID={};fetch('data/videos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(v=>{VID=v||{};if(cur&&VID[cur]&&!dlg.querySelector('.vsec')){const y=dlg.scrollTop;open(cur);dlg.scrollTop=y}}).catch(()=>{});
+const EMB=(()=>{try{return window.top===window}catch(e){return false}})();
+const vOK=v=>v&&/^[\w-]{11}$/.test(v.id);
+function vidHTML(h){const L=(VID[h.id]||[]).filter(vOK).slice(0,2);if(!L.length)return '';
+  return '<section class="dsec vsec"><h3>動画で見る</h3><div class="vids">'+L.map(v=>{const cap='<span class="k">'+esc(v.k||'動画')+'</span><b>'+esc(v.t||'')+'</b><small>'+esc(v.ch||'')+(v.min?'・'+esc(String(v.min))+'分':'')+(v.en?'・英語':'')+'</small>';
+   return EMB?'<figure class="vid"><div class="vbox"><img src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" alt="" loading="lazy"><button class="vplay" data-vid="'+v.id+'" aria-label="再生：'+esc(v.t||'')+'"></button></div><figcaption>'+cap+'</figcaption></figure>'
+    :'<figure class="vid"><a class="vlink" data-go="yt" href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener"><figcaption style="padding:0">'+cap+'</figcaption></a></figure>'}).join('')+
+  '</div></section>'}
 function startHTML(h,row){const n=h.name,go=(k,u,t)=>'<a class="go" data-go="'+k+'" href="'+u+'" target="_blank" rel="noopener">'+t+'<span aria-hidden="true">↗</span></a>';
   return '<section class="dsec start"><h3>はじめの一歩</h3><ol class="steps">'+
-  '<li><b>まず試してみる</b><p>'+esc(h.entry)+'</p><div class="gos">'+go('class','https://www.google.com/search?q='+q(n+' 体験 教室 初心者'),'体験会・教室を探す')+go('video','https://www.youtube.com/results?search_query='+q(n+' 初心者 やり方'),'入門動画を見る')+go('map','https://www.google.com/maps/search/?api=1&query='+q(n),'近くの場所を探す')+'</div>'+
+  '<li><b>まず試してみる</b><p>'+esc(h.entry)+'</p><div class="gos">'+go('class','https://www.google.com/search?q='+q(n+' 体験 教室 初心者'),'体験会・教室を探す')+((VID[h.id]||[]).some(vOK)?'':go('video','https://www.youtube.com/results?search_query='+q(n+' 初心者 やり方'),'入門動画を見る'))+go('map','https://www.google.com/maps/search/?api=1&query='+q(n),'近くの場所を探す')+'</div>'+
   '<div class="plan"><label for="planD">やってみる日を決める</label><input type="date" id="planD" value="'+nextSat()+'" min="'+ymd(new Date())+'"><a class="go cal" data-cal="g" href="#" target="_blank" rel="noopener">Googleカレンダーに入れる<span aria-hidden="true">↗</span></a>'+'</div></li>'+
   '<li><b>必要なものをそろえる</b><p>'+esc(h.gear)+'</p><p class="sm">始めるお金の目安：'+esc(CO[h.cost_start])+(h.place?'　場所：'+esc(h.place):'')+'</p></li>'+
   '<li><b>仲間を見つける</b><p>'+esc(h.community)+'</p><div class="gos">'+go('group','https://www.google.com/search?q='+q(n+' サークル 初心者 募集'),'サークル・イベントを探す')+'</div></li>'+
@@ -640,7 +662,7 @@ function startHTML(h,row){const n=h.name,go=(k,u,t)=>'<a class="go" data-go="'+k
 const baseTitle=document.title;
 let cur='';
 function open(id){
-  const h=byId[id];if(!h)return;cur=id;const wasOpen=dlg.open;
+  const h=byId[id];if(!h)return;const same=dlg.open&&cur===id;cur=id;const wasOpen=dlg.open;
   const i=H.indexOf(h),prev=H[(i-1+H.length)%H.length],next=H[(i+1)%H.length];
   const mini=x=>'<button class="mini" data-open="'+x.id+'">'+img(x,'',56)+'<span><b>'+esc(x.name)+'</b><small>'+esc(cat[x.cat].name)+'・'+esc(x.sub)+'</small></span></button>';
   const relIds=a=>(a||[]).map(k=>byId[k]).filter(Boolean);
@@ -658,7 +680,7 @@ function open(id){
    (navigator.share?'<button class="act" data-share>共有する</button>':'<button class="act" data-copy>リンクをコピー</button>')+
    '<span class="pn"><button class="act" data-open="'+prev.id+'" aria-label="前の趣味：'+esc(prev.name)+'">‹ <span class="lbl">前へ</span></button><button class="act" data-open="'+next.id+'" aria-label="次の趣味：'+esc(next.name)+'"><span class="lbl">次へ</span> ›</button></span><button class="act xx x" aria-label="閉じる" title="閉じる">×</button></div>'+
   '<div class="dbody"><div class="dmain">'+
-   startHTML(h,row)+
+   vidHTML(h)+startHTML(h,row)+
    '<section class="dsec"><h3>上達の道のり</h3><ol class="ladder">'+h.levels.split(/\s*→\s*/).map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></section>'+
    (h.caution?'<div class="warn"><b>気をつけること</b>'+esc(h.caution)+'</div>':'')+
    '<section class="dsec"><h3>生まれと歴史</h3><div class="pills"><span><small>発祥</small>'+esc(h.origin)+'</span><span><small>時期</small>'+esc(h.era)+'</span></div><p>'+esc(h.history)+'</p><dl class="dl">'+row('盛んな国・地域',h.popular)+row('広がり',SC[h.scale])+'</dl></section>'+
@@ -674,7 +696,7 @@ function open(id){
   if(!dlg.open)dlg.showModal();
   dlg.scrollTop=0;
   document.title=h.name+'｜趣味大全';
-  gc('/h/'+id+'/',h.name);
+  if(!same)gc('/h/'+id+'/',h.name);
   /* スマホの「戻る」で閉じられるよう、開くときに履歴を1つ積む */
   if(!wasOpen){if(location.hash==='#'+id)history.replaceState(null,'',location.pathname+location.search);history.pushState({dlg:1},'','#'+id)}
   else if(location.hash!=='#'+id)history.replaceState({dlg:1},'','#'+id);
@@ -688,6 +710,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.x'))retur
   if(e.target.closest('[data-flag]'))return toast('この趣味は、確かめた出典がまだ2つそろっていません。出典がそろうと、この印は外れます。');
   const h=byId[cur];if(!h)return;
   if(e.target.closest('[data-copy]')){const u=linkOf(h.id);gc('copy/'+h.id,'リンクをコピー：'+h.name,true);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('リンクをコピーしました'),()=>prompt('このリンクをコピーしてください',u))}
+  {const p=e.target.closest('[data-vid]');if(p){const id=p.dataset.vid;gc('video/'+h.id,'動画を再生：'+h.name,true);p.parentNode.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1" title="YouTube動画" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';return}}
   {const a=e.target.closest('[data-go]');if(a)gc('start/'+a.dataset.go+'/'+h.id,'はじめの一歩：'+h.name,true)}
   {const c=e.target.closest('[data-cal]');if(c){gc('start/cal-'+c.dataset.cal+'/'+h.id,'予定に入れる：'+h.name,true);if(c.dataset.cal==='g')c.href=calURL(h);else{e.preventDefault();calICS(h);toast('予定のファイルを保存しました。開くとカレンダーに入ります')}}}
   if(e.target.closest('[data-share]'))gc('share/'+h.id,'共有：'+h.name,true),navigator.share({title:h.name+'｜趣味大全',text:h.summary,url:linkOf(h.id)}).catch(()=>{});

@@ -235,9 +235,11 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 
 <style>
 .tree{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
-.branch{border-top:6px solid var(--blue);background:var(--card);border-radius:4px 4px 18px 18px;padding:18px;box-shadow:0 1px 0 var(--line)}
-.branch h3{font-size:24px;margin:0}
-.branch h3 button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;width:100%;box-sizing:border-box}
+.branch{border:1.5px solid var(--line);background:var(--card);border-radius:20px;padding:18px}
+.branch h3{font-size:20px;margin:0}
+.branch h3 button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box}
+.branch h3 img{width:52px;height:52px;border-radius:14px;background:var(--sky);flex:none;display:block}
+.branch h3 small{margin-left:auto;white-space:nowrap}
 .branch h3 button:hover span,.branch h3 button:focus-visible span{color:var(--bluetx);text-decoration:underline}
 .branch h3 small{font-size:14px;color:var(--sub);font-family:"Noto Sans JP"}
 .branch p{font-size:14px;color:var(--sub);margin:4px 0 12px}
@@ -606,7 +608,7 @@ $('nomap').innerHTML='世界各地で生まれた趣味：'+un.map(h=>'<button d
 $('world').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset?.open){e.preventDefault();open(e.target.dataset.open)}});
 
 /* 分類表 */
-$('treeBox').innerHTML=C.map(c=>{const hs=H.filter(h=>h.cat===c.id);return '<div class="branch"><h3><button type="button" data-tc="'+c.id+'"><span>'+esc(c.name)+'</span><small>'+hs.length+'件</small></button></h3><p>'+esc(c.desc)+'</p><ul>'+c.subs.map(s=>{const x=hs.filter(h=>h.sub===s);return '<li'+(x.length?'':' class="zero"')+'>'+(x.length?'<button type="button" data-tc="'+c.id+'" data-ts="'+esc(s)+'"><b>'+esc(s)+'</b><span class="n">'+x.length+'件</span><span class="eg">'+x.slice(-4).reverse().map(h=>esc(h.name)).join('、')+(x.length>4?' ほか':'')+'</span></button>':'<button type="button" disabled style="cursor:default"><b>'+esc(s)+'</b><span class="eg">準備中</span></button>')+'</li>'}).join('')+'</ul></div>'}).join('');
+$('treeBox').innerHTML=C.map(c=>{const hs=H.filter(h=>h.cat===c.id);return '<div class="branch"><h3><button type="button" data-tc="'+c.id+'">'+(hs[0]?img(hs[0],'',52).replace(' loading="lazy"',''):'')+'<span>'+esc(c.name)+'</span><small>'+hs.length+'件</small></button></h3><p>'+esc(c.desc)+'</p><ul>'+c.subs.map(s=>{const x=hs.filter(h=>h.sub===s);return '<li'+(x.length?'':' class="zero"')+'>'+(x.length?'<button type="button" data-tc="'+c.id+'" data-ts="'+esc(s)+'"><b>'+esc(s)+'</b><span class="n">'+x.length+'件</span><span class="eg">'+x.slice(-4).reverse().map(h=>esc(h.name)).join('、')+(x.length>4?' ほか':'')+'</span></button>':'<button type="button" disabled style="cursor:default"><b>'+esc(s)+'</b><span class="eg">準備中</span></button>')+'</li>'}).join('')+'</ul></div>'}).join('');
 $('treeBox').addEventListener('click',e=>{const b=e.target.closest('[data-tc]');if(!b)return;for(const k in st)st[k]='';$('q').value='';st.cat=b.dataset.tc;st.sub=b.dataset.ts||'';syncSeg();draw();$('find').scrollIntoView({behavior:'smooth'})});
 
 /* 趣味の個別ページ */

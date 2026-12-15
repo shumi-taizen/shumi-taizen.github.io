@@ -156,7 +156,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
 .card{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:0;display:flex;flex-direction:column;overflow:hidden;transition:transform .15s,border-color .15s,box-shadow .15s;position:relative}
 .card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,30,90,.10)}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--sky);display:block}
+.card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:var(--sky);display:block}
 .card .cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
 .card .c{font-size:12px;color:var(--bluetx);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card h3{font-size:20px;line-height:1.3}
@@ -504,7 +504,7 @@ function roll(){
 $('pickCard').addEventListener('click',e=>{if(e.target.id==='rollAgain')roll()});
 
 /* 新しく加わった趣味 */
-function card(h){return '<button class="card" data-open="'+h.id+'">'+img(h,'',240).replace('height="240"','height="180"')+(isSaved(h.id)?'<span class="on" aria-label="気になるに入れた趣味">'+HEART+'</span>':'')+'<span class="cb"><span class="c">'+esc(cat[h.cat].name)+'・'+esc(h.sub)+'</span><h3>'+esc(h.name)+'</h3><p>'+esc(h.summary)+'</p><span class="meta"><span>'+esc(CO[h.cost_start])+'</span><span>'+esc(h.people.replace(/（.*$/,''))+'</span><span>'+esc(h.inout)+'</span></span></span></button>'}
+function card(h){return '<button class="card" data-open="'+h.id+'">'+img(h,'',240)+(isSaved(h.id)?'<span class="on" aria-label="気になるに入れた趣味">'+HEART+'</span>':'')+'<span class="cb"><span class="c">'+esc(cat[h.cat].name)+'・'+esc(h.sub)+'</span><h3>'+esc(h.name)+'</h3><p>'+esc(h.summary)+'</p><span class="meta"><span>'+esc(CO[h.cost_start])+'</span><span>'+esc(h.people.replace(/（.*$/,''))+'</span><span>'+esc(h.inout)+'</span></span></span></button>'}
 const NB=D.lastBatch.map(h=>byId[h.id]).filter(Boolean);
 function drawNew(){
   if(!NB.length)return;

@@ -311,6 +311,21 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 </div>
 <div class="bottom"><span>運営：<a href="https://linktr.ee/chlorine0528" target="_blank" rel="noopener">黒田悠介</a></span><span>「気になる」に入れた趣味は、このブラウザの中にだけ保存されます。</span></div>
 </div></footer>
+<style>
+/* スマホの下タブ */
+.btab{display:none}
+@media(max-width:600px){
+.top{position:sticky;top:0;z-index:5}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+.btab{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,40,.06)}
+.btab a,.btab button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;font:inherit;font-size:11px;font-weight:700;color:var(--sub);text-decoration:none;background:none;border:0;padding:0;position:relative;-webkit-tap-highlight-color:transparent}
+.btab .on{color:var(--bluetx)}
+.btab b{position:absolute;top:2px;left:calc(50% + 6px);background:var(--tomato);color:#fff;border-radius:999px;font-size:10px;padding:0 5px;line-height:16px;min-width:16px;text-align:center}
+.btab b:empty{display:none}
+.toast{inset:auto auto calc(80px + env(safe-area-inset-bottom)) 50%}
+}
+</style>
+<nav class="btab" id="btab" aria-label="スマホ用の移動"><a href="#" data-bt="pick"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="9" cy="9" r="1.5" fill="currentColor"/><circle cx="15" cy="15" r="1.5" fill="currentColor"/><circle cx="15" cy="9" r="1.5" fill="currentColor"/><circle cx="9" cy="15" r="1.5" fill="currentColor"/></svg>ランダム</a><a href="#find" data-bt="find"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>探す</a><a href="#map" data-bt="map"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="10" r="2.2" fill="currentColor"/></svg>地図</a><a href="#tree" data-bt="tree"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>分類表</a><button type="button" id="btSaved" aria-label="気になる趣味の一覧を開く"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6h2c.8-1.4 2.3-2.6 4.4-2.6 3.7 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>気になる<b id="btN"></b></button></nav>
 
 <style>
 /* 趣味の個別ページ（ダイアログ） */
@@ -500,9 +515,16 @@ function drawSaved(){
   $('svList').innerHTML=list.length?list.map(x=>'<div class="svr"><button class="mini" data-open="'+x.id+'">'+img(x,'',56)+'<span><b>'+esc(x.name)+'</b><small>'+esc(cat[x.cat].name)+'・'+esc(x.sub)+'</small></span></button><button class="rm" data-save="'+x.id+'" aria-pressed="true" aria-label="'+esc(x.name)+'を気になるから外す" title="外す">'+HEART+'</button></div>').join(''):'<div class="dwe"><b>まだ入っていません</b>趣味のページで「♥ 気になる」を押すと、<br>ここに集まります。</div>';
 }
 $('navSaved').addEventListener('click',()=>{drawSaved();svd.showModal()});
+$('btSaved').addEventListener('click',()=>{drawSaved();svd.showModal()});
+$('btab').querySelector('[data-bt="pick"]').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+(()=>{const ids=['pick','new','easy','find','map','tree','why'],tabs=[...document.querySelectorAll('#btab [data-bt]')];let raf=0;
+const upd=()=>{raf=0;const y=innerHeight*.35;let cur='pick';for(const id of ids){const el=document.getElementById(id);if(el&&!el.hidden&&el.getBoundingClientRect().top<=y)cur=id}
+tabs.forEach(t=>{const on=t.dataset.bt===cur;t.classList.toggle('on',on);on?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current')})};
+addEventListener('scroll',()=>{raf||(raf=requestAnimationFrame(upd))},{passive:true});upd()})();
 svd.addEventListener('click',e=>{if(e.target===svd||e.target.closest('.dwx'))svd.close()});
 function syncSaved(){
   $('nSaved').textContent=saved.length||'';
+  if($('btN'))$('btN').textContent=saved.length||'';
   for(const b of document.querySelectorAll('[data-save]')){const on=isSaved(b.dataset.save);b.setAttribute('aria-pressed',on);const l=b.querySelector('.lbl');if(l)l.textContent=on?'気になるに入れた':'気になる';else b.textContent=on?'♥':'♡'}
   if(svd.open)drawSaved();
   draw();

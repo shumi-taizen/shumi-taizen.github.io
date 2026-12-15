@@ -186,7 +186,8 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .dot{cursor:pointer}
 .dot circle{fill:var(--tomato);stroke:var(--card);stroke-width:2;transition:r .15s}
 .dot:hover circle,.dot:focus circle{r:9}
-.dot text{font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.dot text{font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.dot:hover text,.dot:focus text{fill:var(--bluetx);text-decoration:underline}
 .nomap{margin-top:16px;font-size:14px;color:var(--sub)}
 .nomap button{background:none;border:0;color:var(--bluetx);font-weight:700;text-decoration:underline;padding:6px 4px;min-height:36px}
 @media(max-width:600px){.dot text{display:none}}
@@ -212,7 +213,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 </style>
 <section class="sec" id="tree"><div class="wrap">
 <h2>分類表</h2>
-<p class="lead">「何をする趣味か」で10の大分類に分け、その下に中分類を置いています。空いている枠は、これから埋めていくところです。</p>
+<p class="lead">「何をする趣味か」で10の大分類に分け、その下に中分類を置いています。</p>
 <div class="tree" id="treeBox"></div>
 </div></section>
 

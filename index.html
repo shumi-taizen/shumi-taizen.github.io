@@ -191,7 +191,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <div class="frow"><span class="fl" id="l-mind">頭の使い方</span><div class="seg" data-f="mind" role="group" aria-labelledby="l-mind"><button type="button" data-v="1" aria-pressed="false">気楽に楽しむ</button><button type="button" data-v="3" aria-pressed="false">じっくり考える</button></div></div>
 </div>
 </div>
-<div class="bar" aria-live="polite"><span class="hits"><b id="hits">…</b>件</span><span class="active" id="active"></span><button class="link" id="reset" type="button" hidden>条件をすべて外す</button><span class="sort" role="group" aria-label="並び順"><span class="sl">並び順</span><span class="seg" id="sortSeg"><button type="button" data-s="id" aria-pressed="true">収録順</button><button type="button" data-s="new" aria-pressed="false">新着順</button><button type="button" data-s="easy" aria-pressed="false">始めやすい順</button><button type="button" data-s="cat" aria-pressed="false">分類順</button></span></span></div>
+<div class="bar" aria-live="polite"><span class="hits"><b id="hits">…</b>件</span><span class="active" id="active"></span><button class="link" id="reset" type="button" hidden>条件をすべて外す</button><span class="sort" role="group" aria-label="並び順"><span class="sl">並び順</span><span class="seg" id="sortSeg"><button type="button" data-s="new" aria-pressed="true">新着順</button><button type="button" data-s="id" aria-pressed="false">収録順</button><button type="button" data-s="easy" aria-pressed="false">始めやすい順</button></span></span></div>
 <div class="grid" id="grid"></div><p class="moreBox"><button type="button" class="moreBtn" id="more" hidden></button></p>
 </div></section>
 
@@ -511,7 +511,7 @@ document.querySelector('.finder').addEventListener('click',e=>{const b=e.target.
 $('q').addEventListener('input',()=>{st.q=$('q').value.trim();draw()});
 $('active').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;st[b.dataset.k]='';if(b.dataset.k==='q')$('q').value='';syncSeg();draw()});
 $('reset').addEventListener('click',()=>{for(const k in st)st[k]='';$('q').value='';syncSeg();draw()});
-let sortBy='id';try{sortBy=localStorage.getItem('shumi-sort')||'id'}catch(e){}
+let sortBy='new';try{sortBy=localStorage.getItem('shumi-sort')||'new'}catch(e){}if(!['new','id','easy'].includes(sortBy))sortBy='new';
 const catIx=Object.fromEntries(C.map((c,i)=>[c.id,i])),num=h=>+h.id.slice(1);
 const SORTS={id:(a,b)=>num(a)-num(b),new:(a,b)=>num(b)-num(a),easy:(a,b)=>a.cost_start-b.cost_start||(solo(b)-solo(a))||a.body-b.body||num(a)-num(b),cat:(a,b)=>catIx[a.cat]-catIx[b.cat]||a.sub.localeCompare(b.sub,'ja')||num(a)-num(b)};
 function syncSort(){for(const b of $('sortSeg').children)b.setAttribute('aria-pressed',b.dataset.s===sortBy)}

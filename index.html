@@ -582,7 +582,6 @@ const short=t=>(t||'').replace(/[（(].*?[）)]/g,'').trim();
 const img=(h,cls,w)=>'<img class="'+cls+'" onerror="this.style.visibility=\'hidden\'" src="img/'+h.id+'.webp" alt="" loading="lazy" width="'+w+'" height="'+w+'">';
 
 $('nH').textContent=H.length;$('upd').textContent=H.length+'件を収録（'+(D.updated||'')+'更新）。';$('nC').textContent=C.length;
-$('nP').textContent=new Set(H.filter(h=>h.lat!=null).map(h=>h.origin.replace(/（.*$/,''))).size;
 
 /* 気になる（ブラウザに保存） */
 const KEY='shumi-saved';
@@ -705,12 +704,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rail]');if
 /* 地図 */
 const X=lon=>(lon+180)/360*1000, Y=lat=>(90-lat)/180*500;
 /* 発祥地の欄から国・地域を読む。緯度経度が空でも、国や地域が書いてあれば代表地点に置く */
-const PLACES=[[/日本|東北地方|京都|江戸|大坂|大阪/,'日本',35.68,139.76],[/朝鮮半島|韓国/,'朝鮮半島',37.57,126.98],[/中国/,'中国',34.3,108.9],[/台湾/,'台湾',25.03,121.56],[/イギリス|イングランド|スコットランド/,'イギリス',51.51,-0.13],[/アメリカ/,'アメリカ',38.9,-77.04],[/メキシコ/,'メキシコ',19.43,-99.13],[/ブラジル/,'ブラジル',-15.8,-47.9],[/ラプラタ川|アルゼンチン/,'アルゼンチン・ウルグアイ',-34.6,-58.4],[/北欧/,'北欧',59.33,18.06],[/東南アジア/,'東南アジア',8.5,100.5],[/インドネシア/,'インドネシア',-6.2,106.8],[/西アフリカ/,'西アフリカ',12.64,-8.0],[/ガーナ/,'ガーナ',5.6,-0.19],[/インド(?!ネシア)/,'インド',28.61,77.21],[/フランス/,'フランス',48.86,2.35],[/ドイツ/,'ドイツ',52.52,13.4],[/イタリア/,'イタリア',41.9,12.5],[/スペイン/,'スペイン',40.42,-3.7],[/トルコ/,'トルコ',41.01,28.98],[/イラン|ペルシャ/,'イラン',35.69,51.39]];
-function placeOf(h){const o=h.origin||'',out=o.replace(/（[^）]*）/g,'');let best=null,at=-1;
+const PLACES=[[/日本|東北地方|京都|江戸|大坂|大阪/,'日本',35.68,139.76],[/朝鮮半島|韓国/,'朝鮮半島',37.57,126.98],[/中国/,'中国',34.3,108.9],[/台湾/,'台湾',25.03,121.56],[/イギリス|(?<!ニュー)イングランド|スコットランド/,'イギリス',51.51,-0.13],[/アメリカ/,'アメリカ',38.9,-77.04],[/メキシコ/,'メキシコ',19.43,-99.13],[/ブラジル/,'ブラジル',-15.8,-47.9],[/ラプラタ川|アルゼンチン/,'アルゼンチン・ウルグアイ',-34.6,-58.4],[/北欧/,'北欧',59.33,18.06],[/東南アジア/,'東南アジア',8.5,100.5],[/インドネシア/,'インドネシア',-6.2,106.8],[/西アフリカ/,'西アフリカ',12.64,-8.0],[/ガーナ/,'ガーナ',5.6,-0.19],[/インド(?!ネシア)/,'インド',28.61,77.21],[/フランス/,'フランス',48.86,2.35],[/ドイツ/,'ドイツ',52.52,13.4],[/イタリア/,'イタリア',41.9,12.5],[/スペイン/,'スペイン',40.42,-3.7],[/トルコ/,'トルコ',41.01,28.98],[/イラン|ペルシャ/,'イラン',35.69,51.39],[/ポーランド/,'ポーランド',52.23,21.01],[/ミャンマー/,'ミャンマー',16.87,96.2],[/オーストラリア/,'オーストラリア',-33.87,151.21],[/ニュージーランド/,'ニュージーランド',-41.29,174.78],[/エジプト/,'エジプト',30.04,31.24],[/オランダ/,'オランダ',52.37,4.89],[/ベルギー/,'ベルギー',50.85,4.35],[/アラブ|アラビア/,'アラビア半島',24.0,45.0],[/メソポタミア|イラク|バビロン/,'メソポタミア',32.54,44.42],[/南太平洋/,'南太平洋',-17.53,-149.57],[/ヨーロッパ/,'ヨーロッパ',47.0,10.0],[/ペルー|アンデス/,'アンデス',-13.5,-72.0],[/ハワイ/,'ハワイ',20.8,-156.3],[/モンゴル|トゥバ/,'モンゴル',47.9,106.9],[/スウェーデン/,'スウェーデン',59.33,18.07],[/フィンランド/,'フィンランド',60.17,24.94],[/デンマーク/,'デンマーク',55.68,12.57],[/ノルウェー/,'ノルウェー',59.91,10.75],[/ハンガリー/,'ハンガリー',47.5,19.04],[/ポルトガル/,'ポルトガル',38.72,-9.14],[/タイ(?!ル)/,'タイ',13.75,100.5],[/マレーシア/,'マレーシア',3.15,101.69],[/パナマ/,'パナマ',8.98,-79.52],[/ジンバブエ|アフリカ南部/,'アフリカ南部',-17.83,31.05]];
+/* 緯度経度があるときは、発祥地の欄に出てくる地名のうち、その点にいちばん近いものを名前にする */
+function placeOf(h){const o=h.origin||'',out=o.replace(/（[^）]*）/g,'');
+  if(h.lat!=null){let best=null,bd=1e9;for(const p of PLACES)if(p[0].test(o)){const d=Math.hypot(h.lat-p[2],(h.lon-p[3])*Math.cos(h.lat*Math.PI/180));if(d<bd){bd=d;best=p}}
+    return{label:best&&bd<25?best[1]:out.replace(/[・→,、].*$/,'').trim()||o,lat:h.lat,lon:h.lon}}
+  let best=null,at=-1;
   for(const p of PLACES){const m=out.match(p[0]);if(m){const i=out.lastIndexOf(m[0]);if(i>at){at=i;best=p}}}
-  if(!best&&h.lat==null)return null;
-  const label=best?best[1]:o.replace(/[（・→,、].*$/,'').trim();
-  return h.lat!=null?{label,lat:h.lat,lon:h.lon}:{label,lat:best[2],lon:best[3]}}
+  return best?{label:best[1],lat:best[2],lon:best[3]}:null}
 const groups=[],un=[];
 for(const h of H){const pl=placeOf(h);if(!pl){un.push(h);continue}const g=groups.find(g=>g.label===pl.label);if(g)g.hs.push(h);else groups.push({label:pl.label,lon:pl.lon,lat:pl.lat,x:X(pl.lon),y:Y(pl.lat),hs:[h]})}
 /* 名前どうし・点と重ならない置き場所を、右→左→上→下の順に探す */
@@ -770,7 +771,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){let ht=0;const pop=$(
   $('world').addEventListener('pointerout',e=>{if(e.pointerType!=='mouse')return;const g=e.target.closest('[data-g]');if(g&&!g.contains(e.relatedTarget))later(hidePop)});
   pop.addEventListener('pointerenter',()=>clearTimeout(ht));pop.addEventListener('pointerleave',e=>{if(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest('[data-g]'))later(hidePop)})}
 $('world').addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('[data-g]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showGroup(+g.dataset.g,g)}});
-$('nomap').innerHTML='世界各地で生まれた趣味：'+un.map(h=>'<button data-open="'+h.id+'">'+esc(h.name)+'</button>').join('、');
+$('nP').textContent=groups.length;$('nomap').hidden=!un.length;$('nomap').innerHTML='地図に置けていない趣味：'+un.map(h=>'<button data-open="'+h.id+'">'+esc(h.name)+'</button>').join('、');
 $('world').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset?.open){e.preventDefault();open(e.target.dataset.open)}});
 
 /* 分類表 */

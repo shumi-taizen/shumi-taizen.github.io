@@ -1,0 +1,12 @@
+/* 切り絵（案6）の派生の見本。paper-lab.html だけで使う */
+.pp .layer{position:absolute;left:-5%;width:110%;bottom:-2px;filter:drop-shadow(0 -8px 14px rgba(0,0,40,.25))}
+.pp .layer.top{filter:drop-shadow(0 8px 14px rgba(0,0,40,.25))}
+.pp .disc{position:absolute;border-radius:50%;box-shadow:0 14px 30px rgba(0,0,40,.25)}
+.pp .badge{position:absolute;border-radius:50%;overflow:hidden;background:#e3eaff;border:4px solid #fff;box-shadow:0 10px 24px rgba(0,0,40,.3)}
+.pp .badge img{width:100%;height:100%;object-fit:cover;display:block}
+.pp .corner{position:absolute;border-radius:50%;box-shadow:0 0 34px rgba(0,0,40,.28)}
+.pp .boat{position:absolute;width:90px;margin-left:-45px;transform-origin:50% 100%;filter:drop-shadow(0 6px 8px rgba(0,0,40,.25))}
+.pp .boat svg{display:block;width:100%}
+.hero.hero{padding-bottom:clamp(110px,14vw,170px)}
+@media (max-width:600px){.hero.hero{padding-bottom:150px}}
+@media (max-width:600px){.pp .disc:not(.keep){zoom:.6}}

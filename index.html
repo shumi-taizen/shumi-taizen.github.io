@@ -508,7 +508,8 @@ details.fold[open]>summary{margin-bottom:12px}
 .mini:hover{border-color:var(--blue)}
 .mini img{width:56px;height:56px;border-radius:10px;background:var(--sky);display:block}
 .mini b{display:block;font-family:"Zen Maru Gothic";font-size:16px;line-height:1.3}
-.mini small{color:var(--sub);font-size:12px}
+.mini small{display:block;color:var(--sub);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini>span{min-width:0}
 .rel-h{font-size:14px;color:var(--sub);font-weight:700;margin:0 0 8px}
 .rel-h:not(:first-child){margin-top:16px}
 .dfoot{padding:0 28px 28px;display:grid;gap:16px}
@@ -741,13 +742,18 @@ svgW.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId)||!drag)return;
 const endPtr=e=>{ptrs.delete(e.pointerId);if(ptrs.size===0)drag=null;else if(ptrs.size===1){const[p]=[...ptrs.values()];drag={x:p[0],y:p[1],vx:vb.x,vy:vb.y}}};
 svgW.addEventListener('pointerup',endPtr);svgW.addEventListener('pointercancel',endPtr);
 svgW.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
-function showGroup(i,el){const g=marks[i];if(g.reg){goRegion(g.reg);return}box=document.querySelector('.mapbox'),pop=$('mpop');$('mpopT').textContent=g.label+'で生まれた趣味 '+g.hs.length+'件';$('mpopL').innerHTML=g.hs.map(h=>'<button class="mini" data-open="'+h.id+'">'+img(h,'',46)+'<span><b>'+esc(h.name)+'</b><small>'+esc(cat[h.cat].name)+'・'+esc(h.sub)+'</small></span></button>').join('');pop.hidden=false;const b=box.getBoundingClientRect(),c=el.querySelector('circle').getBoundingClientRect(),cx=c.left+c.width/2-b.left,cy=c.top+c.height/2-b.top,w=pop.offsetWidth,h=pop.offsetHeight;let x=Math.min(Math.max(cx-w/2,12),b.width-w-12),y=cy+16;if(y+h>b.height-8&&cy-16-h>=8)y=cy-16-h;pop.style.left=x+'px';pop.style.top=Math.max(8,y)+'px';pop.querySelector('.mini').focus({preventScroll:true});mapFrom=el}
+function showGroup(i,el,hov){const g=marks[i];if(g.reg&&!hov){goRegion(g.reg);return}const box=document.querySelector('.mapbox'),pop=$('mpop');$('mpopT').textContent=g.label+'で生まれた趣味 '+g.hs.length+'件';$('mpopL').innerHTML=g.hs.map(h=>'<button class="mini" data-open="'+h.id+'">'+img(h,'',46)+'<span><b>'+esc(h.name)+'</b><small>'+esc(cat[h.cat].name)+'・'+esc(h.sub)+'</small></span></button>').join('');pop.hidden=false;const b=box.getBoundingClientRect(),c=el.querySelector('circle').getBoundingClientRect(),cx=c.left+c.width/2-b.left,cy=c.top+c.height/2-b.top,w=pop.offsetWidth,h=pop.offsetHeight;let x=Math.min(Math.max(cx-w/2,12),b.width-w-12),y=cy+16;if(y+h>b.height-8&&cy-16-h>=8)y=cy-16-h;pop.style.left=x+'px';pop.style.top=Math.max(8,y)+'px';if(!hov)pop.querySelector('.mini').focus({preventScroll:true});pop.dataset.i=i;mapFrom=el}
 let mapFrom=null;function hidePop(back){const pop=$('mpop');if(pop.hidden)return;pop.hidden=true;if(back&&mapFrom)mapFrom.focus()}
 $('mpopX').addEventListener('click',()=>hidePop(true));
 document.addEventListener('click',e=>{if(!e.target.closest('#mpop,[data-g]'))hidePop()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hidePop(true)});
 $('mpopL').addEventListener('click',e=>{if(e.target.closest('[data-open]'))hidePop()});
 $('world').addEventListener('click',e=>{const g=e.target.closest('[data-g]');if(g)showGroup(+g.dataset.g,g)});
+/* PCではマウスを乗せただけでも一覧を出す */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){let ht=0;const pop=$('mpop'),later=f=>{clearTimeout(ht);ht=setTimeout(f,f===hidePop?350:120)};
+  $('world').addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||drag)return;const g=e.target.closest('[data-g]');if(!g)return;if(!pop.hidden&&pop.dataset.i===g.dataset.g){clearTimeout(ht);return}later(()=>showGroup(+g.dataset.g,g,true))});
+  $('world').addEventListener('pointerout',e=>{if(e.pointerType!=='mouse')return;const g=e.target.closest('[data-g]');if(g&&!g.contains(e.relatedTarget))later(hidePop)});
+  pop.addEventListener('pointerenter',()=>clearTimeout(ht));pop.addEventListener('pointerleave',e=>{if(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest('[data-g]'))later(hidePop)})}
 $('world').addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('[data-g]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showGroup(+g.dataset.g,g)}});
 $('nomap').innerHTML='世界各地で生まれた趣味：'+un.map(h=>'<button data-open="'+h.id+'">'+esc(h.name)+'</button>').join('、');
 $('world').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset?.open){e.preventDefault();open(e.target.dataset.open)}});

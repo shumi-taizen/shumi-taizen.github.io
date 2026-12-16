@@ -271,9 +271,9 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .mpop .mini{min-height:60px;padding:6px;width:100%}
 .mpop .mini img{width:46px;height:46px}
 .mpop .mini{grid-template-columns:46px minmax(0,1fr)}
-.rbar{margin:0 0 12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.rbar::-webkit-scrollbar{display:none}
+.rbar{margin:0 0 12px;flex-wrap:wrap;gap:5px}.rbar button{font-size:14px;padding:4px 10px;min-height:36px}
 .rbar small{font-size:12px;opacity:.75;margin-left:2px}
-@media(max-width:600px){.rbar{margin:0 -20px 10px;padding:0 20px}}
+@media(max-width:600px){.rbar{gap:4px}.rbar button{font-size:12.5px;padding:3px 8px;min-height:32px}.rbar small{font-size:11px}}
 .dot .num{fill:#fff;font-weight:700;text-anchor:middle;pointer-events:none;stroke:none;font-family:"Noto Sans JP",sans-serif}
 .dot .rl{font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-linejoin:round;pointer-events:none}
 .dot.reg circle{fill:var(--blue)}

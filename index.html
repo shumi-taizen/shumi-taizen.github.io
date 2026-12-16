@@ -65,6 +65,14 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 
 <style>
 .hero{background:var(--blue);color:#fff;padding:40px 0 72px}
+.hero{position:relative;overflow:hidden;isolation:isolate}.hero>.wrap{position:relative;z-index:1}
+/* 背景：左下と右上の角から重なる丸い色紙（6-5-1） */
+.hbg{position:absolute;inset:0;z-index:0;pointer-events:none;--k:1;--b1:light-dark(#4d6ee8,#2c47bf);--b2:light-dark(#7d98f6,#22389c);--b3:light-dark(#e3eaff,#1a2a78);--b4:light-dark(#ffffff,#121a42)}
+.hbg i{position:absolute;--w:calc(var(--s)*var(--k));width:var(--w);height:var(--w);border-radius:50%;background:var(--c);box-shadow:0 0 34px rgba(0,0,40,.28);translate:var(--x,0px) var(--y,0px);animation:hbgIn 1.2s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*80ms)}
+.hbg .bl{left:calc(var(--w)/-2);bottom:calc(var(--w)/-2)}.hbg .tr{right:calc(var(--w)/-2);top:calc(var(--w)/-2)}
+@keyframes hbgIn{from{scale:0}}
+@media(max-width:600px){.hbg{--k:.55}.hbg .tr{--k:.33}}
+@media(prefers-reduced-motion:reduce){.hbg i{animation:none}}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
 .hero h1{font-size:clamp(40px,7vw,64px);font-weight:900;letter-spacing:.02em}
 .hero p{font-size:17px;max-width:30em;margin:16px 0 24px;opacity:.92}
@@ -107,7 +115,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.pick{padding:20px}.ptop{grid-template-columns:92px minmax(0,1fr);gap:14px;height:92px}.pick .ph{width:92px;height:92px}.pt{max-height:92px}.pick h2{font-size:22px;-webkit-line-clamp:1;white-space:nowrap;text-overflow:ellipsis;display:block;margin:6px 0 2px}.pick .orig{font-size:13px}.pick .sum{font-size:15px;height:calc(1.75em * 5);-webkit-line-clamp:5;margin:14px 0}.facts{gap:6px}.facts div{padding:8px 10px}.facts strong{font-size:14px}.pick .row{gap:8px}.pick .more,.pick .again{padding:10px 14px;font-size:15px}}
 </style>
-<section class="hero" id="pick"><div class="wrap">
+<section class="hero" id="pick"><div class="hbg" aria-hidden="true"><i class="bl" style="--s:760px;--c:var(--b1);--n:0" data-f="0.15"></i><i class="bl" style="--s:540px;--c:var(--b2);--n:1" data-f="0.35"></i><i class="bl" style="--s:340px;--c:var(--b3);--n:2" data-f="0.6"></i><i class="bl" style="--s:170px;--c:var(--b4);--n:3" data-f="0.9"></i><i class="tr" style="--s:620px;--c:var(--b1);--n:0" data-f="0.15"></i><i class="tr" style="--s:420px;--c:var(--b2);--n:1" data-f="0.4"></i><i class="tr" style="--s:210px;--c:var(--tomato);--n:2" data-f="0.8"></i></div><div class="wrap">
 <div>
 <h1>趣味大全</h1>
 <p class="catch">AI時代だからこそ<wbr>非効率を楽しもう</p>
@@ -873,5 +881,9 @@ const hh=location.hash.slice(1);if(byId[hh])open(hh);
 window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(byId[k])open(k)});
 }).catch(()=>{document.getElementById('grid').innerHTML='<div class="empty">データを読み込めませんでした。ページを開き直してください。</div>'});
 </script>
+<script>/* 背景の丸い紙：マウスとスクロールで少しずれて奥行きを出す */(function(){var h=document.getElementById('pick');if(!h||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var E=[].slice.call(h.querySelectorAll('.hbg i')),tx=0,x=0,on=true,y0=-1;
+h.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=h.getBoundingClientRect();tx=((e.clientX-r.left)/r.width*2-1)});h.addEventListener('pointerleave',function(){tx=0});
+new IntersectionObserver(function(z){on=z[0].isIntersecting;if(on)tick()}).observe(h);
+function tick(){if(!on)return;x+=(tx-x)*.06;var sc=Math.min(Math.max(window.scrollY,0),h.offsetHeight);if(Math.abs(tx-x)>.001||sc!==y0){y0=sc;E.forEach(function(e){var f=+e.dataset.f;e.style.setProperty('--x',(x*40*f).toFixed(1)+'px');e.style.setProperty('--y',(-sc*f*.35).toFixed(1)+'px')})}requestAnimationFrame(tick)}})();</script>
 </body>
 </html>

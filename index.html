@@ -826,7 +826,7 @@ function open(id){
    (sim.length||com.length?'<section class="dsec"><h3>あわせて見たい趣味</h3>'+(sim.length?'<p class="rel-h">似ている趣味</p><div class="rel">'+sim.map(mini).join('')+'</div>':'')+(com.length?'<p class="rel-h">組み合わせると楽しい趣味</p><div class="rel">'+com.map(mini).join('')+'</div>':'')+'</section>':'')+
    '<details class="srcs"><summary>出典（'+h.sources.length+'件）</summary>'+(h.sources.length?'<ol class="src">'+h.sources.map(u=>{let t=u;try{t=decodeURI(u)}catch(e){}return '<li><small>'+esc(host(u))+'</small><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a></li>'}).join('')+'</ol>':'<p style="font-size:14px;color:var(--sub);margin:8px 0 0">出典を確認中です。</p>')+'</details>'+
   '</div>';
-  if(isSP()){for(const el of dlg.querySelectorAll('.dmain>.dsec:not(.start),.glance,.dfoot>.dsec'))fold(el)}
+  if(isSP()){for(const el of dlg.querySelectorAll('.glance'))fold(el)}
   if(!dlg.open)dlg.showModal();
   dlg.scrollTop=0;
   document.title=h.name+'｜趣味大全';

@@ -261,8 +261,9 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .rbar small{font-size:12px;opacity:.75;margin-left:2px}
 @media(max-width:600px){.rbar{margin:0 -20px 10px;padding:0 20px}}
 .dot .num{fill:#fff;font-weight:700;text-anchor:middle;pointer-events:none;stroke:none;font-family:"Noto Sans JP",sans-serif}
-.dot .rl{font-weight:700;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-linejoin:round;pointer-events:none}
+.dot .rl{font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-linejoin:round;pointer-events:none}
 .dot.reg circle{fill:var(--blue)}
+.dot.reg .rl{text-anchor:middle}
 .dot:hover circle,.dot:focus circle{filter:brightness(1.12)}
 .nomap{margin-top:16px;font-size:14px;color:var(--sub)}
 .nomap button{background:none;border:0;color:var(--bluetx);font-weight:700;text-decoration:underline;padding:6px 4px;min-height:36px}
@@ -717,7 +718,12 @@ function drawDots(){const px=vb.w/(svgW.clientWidth||1000),R=n=>(11+3.2*Math.sqr
   else{marks=[];for(const g of [...groups].sort((a,b)=>b.hs.length-a.hs.length)){const m=marks.find(m=>Math.hypot(m.x-g.x,m.y-g.y)<(R(m.hs.length)+R(g.hs.length))*.85);
     if(m){const n=m.hs.length+g.hs.length;m.x=(m.x*m.hs.length+g.x*g.hs.length)/n;m.y=(m.y*m.hs.length+g.y*g.hs.length)/n;m.hs=m.hs.concat(g.hs);m.labels.push(g.label)}else marks.push({x:g.x,y:g.y,hs:[...g.hs],labels:[g.label]})}
     for(const m of marks)m.label=m.labels.slice(0,3).join('・')+(m.labels.length>3?'など':'')}
-  $('dots').innerHTML=marks.map((m,i)=>{const n=m.hs.length,r=R(n);return '<g class="dot'+(m.reg?' reg':'')+'" tabindex="0" role="button" aria-label="'+esc(m.label)+'の趣味 '+n+'件" data-g="'+i+'"><circle cx="'+m.x.toFixed(1)+'" cy="'+m.y.toFixed(1)+'" r="'+r.toFixed(2)+'" style="stroke-width:'+(2*px).toFixed(2)+'"/><text class="num" x="'+m.x.toFixed(1)+'" y="'+(m.y+4.5*px).toFixed(1)+'" style="font-size:'+(13*px).toFixed(2)+'px">'+n+'</text>'+(m.reg?'<text class="rl" x="'+m.x.toFixed(1)+'" y="'+(m.y+r+14*px).toFixed(1)+'" style="font-size:'+(13*px).toFixed(2)+'px;stroke-width:'+(4*px).toFixed(2)+'px">'+esc(m.label)+'</text>':'')+'</g>'}).join('');
+  /* 国の名前は、ほかの丸や名前と重ならない場所にだけ出す（下→右→左→上） */
+  const tw=t=>[...t].reduce((w,c)=>w+(/[ -~]/.test(c)?7:12.5),0)*px,boxes=marks.map(m=>{const r=R(m.hs.length);return{x1:m.x-r,y1:m.y-r,x2:m.x+r,y2:m.y+r}}),labs=[],hit=(b,l)=>l.some(o=>b.x1<o.x2&&b.x2>o.x1&&b.y1<o.y2&&b.y2>o.y1);
+  for(const [i,m] of marks.map((m,i)=>[i,m]).sort((a,b)=>b[1].hs.length-a[1].hs.length)){const r=R(m.hs.length),w=tw(m.label),h=14*px,g=4*px;
+    const c=[[m.x,m.y+r+h,'middle',m.x-w/2,m.y+r+g],[m.x+r+g,m.y+h*.35,'start',m.x+r+g,m.y-h*.6],[m.x-r-g,m.y+h*.35,'end',m.x-r-g-w,m.y-h*.6],[m.x,m.y-r-g,'middle',m.x-w/2,m.y-r-g-h]].map(([x,y,an,x1,y1])=>({x,y,an,b:{x1,y1,x2:x1+w,y2:y1+h}}));
+    const pick=c.find(k=>!hit(k.b,labs)&&!hit(k.b,boxes.filter((_,j)=>j!==i))&&k.b.x1>=vb.x&&k.b.x2<=vb.x+vb.w);m.t=m.reg?null:pick||null;if(m.t)labs.push(m.t.b)}
+  $('dots').innerHTML=marks.map((m,i)=>{const n=m.hs.length,r=R(n);return '<g class="dot'+(m.reg?' reg':'')+'" tabindex="0" role="button" aria-label="'+esc(m.label)+'の趣味 '+n+'件" data-g="'+i+'"><circle cx="'+m.x.toFixed(1)+'" cy="'+m.y.toFixed(1)+'" r="'+r.toFixed(2)+'" style="stroke-width:'+(2*px).toFixed(2)+'"/><text class="num" x="'+m.x.toFixed(1)+'" y="'+(m.y+4.5*px).toFixed(1)+'" style="font-size:'+(13*px).toFixed(2)+'px">'+n+'</text>'+(m.reg?'<text class="rl" x="'+m.x.toFixed(1)+'" y="'+(m.y+r+14*px).toFixed(1)+'" style="font-size:'+(13*px).toFixed(2)+'px;stroke-width:'+(4*px).toFixed(2)+'px">'+esc(m.label)+'</text>':'')+(m.t?'<text class="rl cl" x="'+m.t.x.toFixed(1)+'" y="'+m.t.y.toFixed(1)+'" text-anchor="'+m.t.an+'" style="font-size:'+(12.5*px).toFixed(2)+'px;stroke-width:'+(4*px).toFixed(2)+'px">'+esc(m.label)+'</text>':'')+'</g>'}).join('');
   for(const b of document.querySelectorAll('#rbar button'))b.setAttribute('aria-pressed',b.dataset.rg===(regMode?'':curReg)||(!b.dataset.rg&&regMode))}
 let curReg='';
 function goRegion(r){curReg=r.label;const pad=28,cw=Math.max(r.x2-r.x1+pad*2,(r.y2-r.y1+pad*2)/AR,220);setVB((r.x1+r.x2)/2-Math.min(cw,REGW-20)/2,(r.y1+r.y2)/2-Math.min(cw,REGW-20)*AR/2,Math.min(cw,REGW-20))}

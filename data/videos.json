@@ -160,5 +160,8 @@
 "H160":[{"id": "oyRSzrO0hm0", "k": "どんな趣味か", "t": "明治～昭和初期　絵葉書に写された京都【戦前絵葉書コレクション】", "ch": "ノスタルジック時間旅行", "min": 6}],
 "H162":[{"id": "oQRJH_3jbv8", "k": "どんな趣味か", "t": "The History of Pressed Pennies", "ch": "Midway to Main Street", "min": 5, "en": 1}, {"id": "2SNzE0q6dzA", "k": "機械の仕組み", "t": "Mechanics of penny pressing machines", "ch": "Squigglemom and Friends", "min": 4, "en": 1}],
 "H163":[{"id": "H9Mm0ThxPsk", "k": "始め方", "t": "はじめてベリーダンス1『骨盤と基本姿勢』編", "ch": "杉谷知香ベリーダンス", "min": 8}, {"id": "VI2JMb7jD3g", "k": "エジプトの祭典", "t": "【もっと知りたいベリーダンス】エジプトのフェスティバルは体力勝負～前編～", "ch": "JAPAN Bellydance Association", "min": 8}],
-"H164":[{"id": "4MkzEUeDy4o", "k": "遊んでいる様子", "t": "モンゴル周遊04　羊のくるぶし「シャガイ」で遊ぶ", "ch": "Uodori【観光・山】", "min": 5}]
+"H164":[{"id": "4MkzEUeDy4o", "k": "遊んでいる様子", "t": "モンゴル周遊04　羊のくるぶし「シャガイ」で遊ぶ", "ch": "Uodori【観光・山】", "min": 5}],
+"H165":[{"id": "ARw1ElowSHw", "k": "踊っている様子", "t": "国際アラビアンダンス協会インストラクターShow2017～ダブケ～", "ch": "mina saleh", "min": 4}],
+"H166":[{"id": "oq_3DNyD1IA", "k": "ルール", "t": "Lagori [Seven Stones] Game Rules explained with Diagrams", "ch": "Pakka Patriot", "min": 4, "en": 1}, {"id": "4i2nuVqrG_0", "k": "遊び方", "t": "How to Play Lagori/Pitthu/Satoliya", "ch": "Bharatiya Khel", "min": 8, "en": 1}],
+"H167":[{"id": "06fbFrzAGvc", "k": "どんなものか", "t": "流星群とは（ショートバージョン）", "ch": "国立天文台 (NAOJ)", "min": 4}, {"id": "miKK0a20Iv8", "k": "観察のコツ", "t": "ふたご座流星群2026はいつ見える？流れ星が光る仕組みと観察のコツ【ヨミトク】", "ch": "ヨミトク", "min": 6}]
 }

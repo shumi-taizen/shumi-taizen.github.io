@@ -639,12 +639,12 @@ $('pickCard').addEventListener('click',e=>{if(e.target.id==='rollAgain')roll()})
 /* 新しく加わった趣味 */
 const PPL=(h,sh)=>h.people==='どちらでも'?(sh?'一人でも複数でも':'一人でも、誰かとでも'):(sh?h.people.replace(/（.*$/,''):h.people),IO=(h,sh)=>h.inout==='どちらでも'?(sh?'屋内・屋外':'屋内でも屋外でも'):h.inout;
 function card(h){return '<button class="card" data-open="'+h.id+'">'+img(h,'',240)+(isSaved(h.id)?'<span class="on" aria-label="気になるに入れた趣味">'+HEART+'</span>':'')+'<span class="cb"><span class="c">'+esc(cat[h.cat].name)+'・'+esc(h.sub)+'</span><h3>'+esc(h.name)+'</h3><p>'+esc(h.summary)+'</p><span class="meta"><span>'+esc(CO[h.cost_start])+'</span><span>'+esc(PPL(h,1))+'</span><span>'+esc(IO(h,1))+'</span></span></span></button>'}
-const NB=D.lastBatch.map(h=>byId[h.id]).filter(Boolean);
+const NB=D.hobbies.slice().sort((x,y)=>y.id.localeCompare(x.id,'en',{numeric:true})).slice(0,10).map(h=>byId[h.id]).filter(Boolean);
 function drawNew(){
   if(!NB.length)return;
   const m=/b-(\d{4})(\d{2})(\d{2})/.exec(D.lastName||'');
   $('new').hidden=false;$('navNew').hidden=false;
-  $('newLead').textContent=(m?(+m[2])+'月'+(+m[3])+'日に':'最近')+NB.length+'件を追加しました。';
+  $('newLead').textContent='新しく収録した順に'+NB.length+'件を並べています。'+(m?'最後の追加は'+(+m[2])+'月'+(+m[3])+'日です。':'');
   $('newRail').innerHTML=NB.map(card).join('');
 }
 

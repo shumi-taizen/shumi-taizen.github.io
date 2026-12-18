@@ -134,8 +134,6 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .sec .wrap>.lead{margin-bottom:24px}
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,240px);gap:16px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x proximity}
 .rail .card{scroll-snap-align:start}
-.more-l{margin:4px 0 0}
-.lnk{background:none;border:0;padding:6px 0;color:var(--bluetx);font-weight:700;text-decoration:underline;cursor:pointer;font-size:15px;min-height:36px}
 .rnav{display:flex;gap:8px}
 .rnav button{width:44px;height:44px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-size:20px;line-height:1}
 .rnav button:hover{border-color:var(--blue)}
@@ -221,11 +219,6 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <div class="rail" id="newRail"></div>
 </div></section>
 
-<section class="sec" id="easy" hidden><div class="wrap">
-<div class="sh"><div><h2>今週末から始められる</h2><p class="lead">思い立った週末に、一人で始められる趣味です。始めるのにかかるお金は5千円以内です。毎日入れかわります。</p></div><div class="rnav"><button type="button" data-rail="-1" aria-label="前へ">‹</button><button type="button" data-rail="1" aria-label="次へ">›</button></div></div>
-<div class="rail" id="easyRail"></div>
-<p class="more-l"><button type="button" class="lnk" id="easyAll">全部見る</button></p>
-</div></section>
 
 <section class="sec" id="find"><div class="wrap">
 <div class="sh"><div><h2>条件で探す</h2><p class="lead">かけられるお金や、一人でやるか誰かとやるか、体をどれくらい動かしたいかなど、今の暮らしに合わせて絞り込めます。</p></div></div>
@@ -605,7 +598,7 @@ function drawSaved(){
 $('navSaved').addEventListener('click',()=>{drawSaved();svd.showModal()});
 $('btSaved').addEventListener('click',()=>{drawSaved();svd.showModal()});
 $('btab').querySelector('[data-bt="pick"]').addEventListener('click',e=>{e.preventDefault();const pc=$('pickCard'),ph=pc.offsetHeight,room=innerHeight-60-64;scrollTo({top:Math.max(0,pc.getBoundingClientRect().top+scrollY-60-Math.max(8,(room-ph)/2)),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
-(()=>{const ids=['pick','new','easy','find','map','tree','why'],tabs=[...document.querySelectorAll('#btab [data-bt]')];let raf=0;
+(()=>{const ids=['pick','new','find','map','tree','why'],tabs=[...document.querySelectorAll('#btab [data-bt]')];let raf=0;
 const upd=()=>{raf=0;const y=innerHeight*.35;let cur='pick';for(const id of ids){const el=document.getElementById(id);if(el&&!el.hidden&&el.getBoundingClientRect().top<=y)cur=id}
 tabs.forEach(t=>{const on=t.dataset.bt===cur;t.classList.toggle('on',on);on?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current')})};
 addEventListener('scroll',()=>{raf||(raf=requestAnimationFrame(upd))},{passive:true});upd()})();
@@ -655,17 +648,10 @@ function drawNew(){
   $('newRail').innerHTML=NB.map(card).join('');
 }
 
-/* 今週末から始められる：5千円以内・一人でもできる。日付で並びを変える */
-const easyOK=h=>h.cost_start<=1&&solo(h);
-function drawEasy(){const all=H.filter(easyOK);if(!all.length)return;const d=new Date(),seed=d.getFullYear()*1000+d.getMonth()*40+d.getDate();
-  const rnd=h=>{let x=seed;for(const c of h.id)x=(x*31+c.charCodeAt(0))%2147483647;x=(x*48271)%2147483647;return x};
-  const pick=all.slice().sort((a,b)=>rnd(a)-rnd(b)).slice(0,12);$('easy').hidden=false;$('easyRail').innerHTML=pick.map(card).join('')}
-$('easyAll').addEventListener('click',()=>{for(const k in st)st[k]='';$('q').value='';st.cost='01';st.people='solo';syncSeg();draw();$('find').scrollIntoView({behavior:'smooth'})});
-
 /* 条件で探す */
 const st={q:'',cat:'',sub:'',cost:'',people:'',io:'',body:'',mind:''};
 $('catChips').innerHTML=C.map(c=>'<button type="button" data-v="'+c.id+'" aria-pressed="false">'+esc(c.name)+'</button>').join('');
-const LBL={cat:v=>cat[v].name,sub:v=>v,cost:v=>({'0':'始めるお金 ほぼ0円','1':'始めるお金 〜5千円','2':'始めるお金 〜3万円','3':'始めるお金 3万円〜','01':'始めるお金 5千円以内'})[v],people:v=>v==='solo'?'一人でできる':'誰かと一緒に',io:v=>v,body:v=>['','体はあまり使わない','ほどほどに動く','しっかり動く'][v],mind:v=>({'1':'頭はあまり使わない','2':'頭はほどほど','3':'じっくり考える'})[v]};
+const LBL={cat:v=>cat[v].name,sub:v=>v,cost:v=>({'0':'始めるお金 ほぼ0円','1':'始めるお金 〜5千円','2':'始めるお金 〜3万円','3':'始めるお金 3万円〜'})[v],people:v=>v==='solo'?'一人でできる':'誰かと一緒に',io:v=>v,body:v=>['','体はあまり使わない','ほどほどに動く','しっかり動く'][v],mind:v=>({'1':'頭はあまり使わない','2':'頭はほどほど','3':'じっくり考える'})[v]};
 function syncSeg(){for(const g of document.querySelectorAll('.seg[data-f]'))for(const b of g.children)b.setAttribute('aria-pressed',st[g.dataset.f]===b.dataset.v)}
 document.querySelector('.finder').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const f=b.closest('.seg').dataset.f;st[f]=st[f]===b.dataset.v?'':b.dataset.v;if(f==='cat')st.sub='';syncSeg();draw()});
 $('q').addEventListener('input',()=>{st.q=$('q').value.trim();draw()});
@@ -705,7 +691,6 @@ function draw(){
   $('more').hidden=r.length<=shown;$('more').textContent='もっと見る（残り'+(r.length-shown)+'件）';
   $('grid').innerHTML=r.length?r.slice(0,shown).map(card).join(''):'<div class="empty">この条件に合う趣味は、まだ収録されていません。条件を一つ外してみてください。</div>';
   if(NB.length)$('newRail').innerHTML=NB.map(card).join('');
-  drawEasy();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rail]');if(b){const r=b.closest('.wrap').querySelector('.rail');r.scrollBy({left:+b.dataset.rail*r.clientWidth*.8,behavior:'smooth'})}});
 
